@@ -1,0 +1,4226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ignacio Domínguez Ayllón | ADE Digital &amp; Data Science</title>
+  <meta name="description" content="Portfolio y CV interactivo de Ignacio Domínguez Ayllón (Nacho). Estudiante de último curso de ADE Digital y Data Science en ESIC University, Madrid. Experiencia en auditoría IT (PwC), consultoría financiera y análisis de datos.">
+  <meta name="author" content="Ignacio Domínguez Ayllón">
+  <meta name="theme-color" content="#0B2A4A">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ignacio Domínguez Ayllón | Portfolio &amp; CV Interactivo">
+  <meta property="og:description" content="Estudiante de último curso de ADE Digital y Data Science | Análisis de datos, auditoría IT y negocio digital. Madrid, España.">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Favicon SVG con iniciales ID -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2A4A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter, system-ui, sans-serif' font-weight='700' font-size='28' fill='%23FFFFFF'%3EID%3C/text%3E%3C/svg%3E">
+
+  <!-- Tipografía Inter (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet (Mapa Europa) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <style>
+    :root {
+      --navy: #0B2A4A;
+      --navy-dark: #071D34;
+      --navy-light: #143D66;
+      --accent: #2563EB;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+
+      --bg: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-muted: #F1F5F9;
+
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+
+      --shadow-xs: 0 1px 2px rgba(11, 42, 74, 0.05);
+      --shadow-sm: 0 4px 12px rgba(11, 42, 74, 0.06);
+      --shadow-md: 0 12px 28px rgba(11, 42, 74, 0.10);
+      --shadow-lg: 0 20px 44px rgba(11, 42, 74, 0.16);
+
+      --nav-height: 72px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 24px);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 5.5rem 0;
+    }
+
+    .section-subtle {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 2.75rem;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ================= NAVBAR ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.925rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .brand-role {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.4rem 0;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon-pill:hover {
+      border-color: var(--navy);
+      background: var(--accent-soft);
+    }
+
+    .kbd-hint {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 0.05rem 0.35rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scroll-progress-track {
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--accent) 100%);
+      transition: width 0.08s linear;
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem 1.25rem;
+    }
+
+    .mobile-nav-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .mobile-nav-drawer a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-nav-drawer a.active,
+    .mobile-nav-drawer a:hover {
+      background: var(--accent-soft);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-size: 0.925rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.9rem;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding-top: calc(var(--nav-height) + 3.5rem);
+      padding-bottom: 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3.25rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.65rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--navy);
+      line-height: 1.08;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.85rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+      flex-shrink: 0;
+    }
+
+    /* Stories Player */
+    .story-card {
+      background: var(--navy-dark);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .story-progress-bars {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.9rem;
+      right: 0.9rem;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+    }
+
+    .story-bar-track {
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .story-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #FFFFFF;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .story-header-overlay {
+      position: absolute;
+      top: 1.6rem;
+      left: 0.9rem;
+      right: 0.9rem;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .story-caption-pill {
+      background: rgba(11, 42, 74, 0.78);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .story-counter {
+      background: rgba(11, 42, 74, 0.78);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .story-video-box {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #071626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.8rem 1rem;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+
+    .story-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .story-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      height: 34px;
+      padding: 0 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .story-ctrl-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .story-kbd-tip {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SOBRE MÍ ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+    }
+
+    .about-highlight {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.5;
+      margin-bottom: 1.1rem;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .pillar-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= CÓMO FUNCIONA ================= */
+    .pipeline-steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .pipeline-line {
+      position: absolute;
+      top: 26px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: var(--border-strong);
+      z-index: 0;
+    }
+
+    .pipeline-line-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .step-btn {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .step-btn.active {
+      border-color: var(--navy);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--bg-muted);
+      color: var(--navy);
+      border: 2px solid #fff;
+      transition: all 0.2s ease;
+    }
+
+    .step-btn.active .step-num {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .step-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .pipeline-detail {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pipeline-detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .phase-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .pipeline-detail h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.55rem;
+    }
+
+    .pipeline-detail p {
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      max-width: 78ch;
+    }
+
+    .pipeline-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    /* ================= EXPERIENCIA TIMELINE ================= */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-pill {
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .timeline-board {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-years {
+      display: grid;
+      grid-template-columns: 180px repeat(5, 1fr);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .timeline-years span:not(:first-child) {
+      text-align: left;
+      border-left: 1px dashed var(--border);
+      padding-left: 0.5rem;
+    }
+
+    .timeline-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .timeline-row-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 36px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .timeline-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      padding: 0 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.2s ease;
+    }
+
+    .timeline-bar.work {
+      background: #DBEAFE;
+      color: var(--navy);
+      border-color: #93C5FD;
+    }
+
+    .timeline-bar.edu {
+      background: #E2E8F0;
+      color: var(--navy);
+      border-color: #CBD5E1;
+    }
+
+    .timeline-bar:hover,
+    .timeline-bar.selected {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+    }
+
+    .timeline-detail-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .exp-detail-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .exp-detail-org {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .exp-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .exp-resp-list {
+      margin-left: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .exp-resp-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ================= MAPA EUROPA ================= */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .map-frame {
+      min-height: 390px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      z-index: 1;
+    }
+
+    .city-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .city-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    .city-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .city-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .city-dates {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .city-card ul {
+      margin-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .city-card li {
+      margin-bottom: 0.25rem;
+    }
+
+    .city-card-actions {
+      margin-top: auto;
+      padding-top: 0.4rem;
+    }
+
+    /* ================= HABILIDADES ================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.2rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-card.expanded {
+      border-color: var(--navy);
+      background: var(--accent-soft);
+    }
+
+    .skill-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .skill-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .skill-cat-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-muted);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .skill-usage {
+      display: none;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 0.6rem;
+      line-height: 1.5;
+    }
+
+    .skill-card.expanded .skill-usage {
+      display: block;
+    }
+
+    .skill-hint {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ================= PROYECTOS ================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .project-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-status {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .project-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .project-card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tech-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg-muted);
+      padding: 0.22rem 0.58rem;
+      border-radius: 6px;
+    }
+
+    /* ================= EDUCACIÓN ================= */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .edu-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .edu-card-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-card .edu-school {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .edu-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= CONTACTO (NAVY) ================= */
+    .contact-section {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 5.5rem 0 5.75rem;
+    }
+
+    .contact-section .eyebrow {
+      color: #93C5FD;
+    }
+
+    .contact-section .section-title {
+      color: #FFFFFF;
+    }
+
+    .contact-section .section-lead {
+      color: #CBD5E1;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93C5FD;
+      font-weight: 600;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      word-break: break-word;
+    }
+
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .contact-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.35rem;
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+
+    .btn-white:hover {
+      background: #EFF6FF;
+    }
+
+    .contact-form-card {
+      background: #FFFFFF;
+      color: var(--text);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-form-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg-subtle);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 3.5rem;
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+
+    /* ================= FLOATING BUTTONS ================= */
+    .floating-chat-btn {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .floating-chat-btn:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .floating-top-btn {
+      position: fixed;
+      left: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+    }
+
+    .floating-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ================= CHAT DRAWER (PANEL LATERAL) ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 42, 74, 0.35);
+      backdrop-filter: blur(2px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .chat-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      background: #FFFFFF;
+      z-index: 1010;
+      box-shadow: -12px 0 40px rgba(11, 42, 74, 0.18);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chat-drawer.open {
+      transform: translateX(0);
+    }
+
+    .chat-drawer-header {
+      padding: 1rem 1.2rem;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .chat-agent-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .chat-avatar-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .chat-agent-meta h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .chat-model-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      color: #BFDBFE;
+      margin-top: 0.15rem;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chat-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .chat-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .api-settings-panel {
+      display: none;
+      padding: 1rem 1.2rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .api-settings-panel.open {
+      display: block;
+    }
+
+    .api-settings-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .api-settings-top strong {
+      font-size: 0.85rem;
+      color: var(--navy);
+    }
+
+    .key-status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .key-status-pill.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .key-status-pill.missing {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .api-settings-help {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .api-settings-help a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .api-key-row {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .api-key-row input {
+      flex: 1;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-family: monospace;
+      font-size: 0.82rem;
+    }
+
+    .api-key-actions {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .api-feedback {
+      font-size: 0.78rem;
+      margin-top: 0.4rem;
+      min-height: 1rem;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      background: var(--bg-subtle);
+    }
+
+    .chat-msg {
+      display: flex;
+      gap: 0.6rem;
+      max-width: 90%;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .chat-msg.assistant {
+      align-self: flex-start;
+    }
+
+    .chat-msg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .chat-msg.assistant .chat-msg-avatar {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .chat-msg.user .chat-msg-avatar {
+      background: var(--border-strong);
+      color: var(--navy);
+    }
+
+    .chat-bubble {
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.89rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .chat-msg.user .chat-bubble {
+      background: var(--navy);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-msg.assistant .chat-bubble {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-msg.assistant .chat-bubble p {
+      margin-bottom: 0.45rem;
+    }
+
+    .chat-msg.assistant .chat-bubble p:last-child {
+      margin-bottom: 0;
+    }
+
+    .chat-msg.assistant .chat-bubble ul {
+      margin: 0.35rem 0 0.45rem 1.15rem;
+    }
+
+    .chat-msg.error .chat-bubble {
+      background: var(--danger-bg);
+      border-color: #FECACA;
+      color: var(--danger);
+    }
+
+    .thinking-row {
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .thinking-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .thinking-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: bounceDot 1.3s infinite ease-in-out both;
+    }
+
+    .thinking-dots span:nth-child(1) { animation-delay: -0.3s; }
+    .thinking-dots span:nth-child(2) { animation-delay: -0.15s; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    .chat-suggestions {
+      padding: 0.65rem 1.1rem;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .suggestion-chip {
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--navy);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .suggestion-chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .chat-input-bar {
+      padding: 0.85rem 1.1rem;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-input-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .chat-input-form input {
+      flex: 1;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg-subtle);
+    }
+
+    .chat-input-form input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .chat-send-btn {
+      padding: 0 1rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .chat-send-btn:hover:not(:disabled) {
+      background: var(--accent);
+    }
+
+    .chat-send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ================= COMMAND PALETTE (CTRL+K) ================= */
+    .cmd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(11, 42, 74, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 1rem 1rem;
+    }
+
+    .cmd-overlay.open {
+      display: flex;
+    }
+
+    .cmd-dialog {
+      width: min(560px, 100%);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .cmd-search-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .cmd-search-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .cmd-list {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 0.5rem;
+      list-style: none;
+    }
+
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+    }
+
+    .cmd-item:hover,
+    .cmd-item.selected {
+      background: var(--accent-soft);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .cmd-item-type {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1040px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero-grid,
+      .about-grid,
+      .map-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 4rem 0;
+      }
+      .nav-inner {
+        gap: 0.5rem;
+      }
+      .brand {
+        gap: 0.5rem;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 0.85rem;
+      }
+      .brand-name {
+        font-size: 0.85rem;
+      }
+      .brand-role,
+      .kbd-hint {
+        display: none;
+      }
+      .pillars-grid,
+      .projects-grid,
+      .edu-grid,
+      .pipeline-steps,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-line {
+        display: none;
+      }
+      /* Timeline vertical en móvil */
+      .timeline-years {
+        display: none;
+      }
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+      .timeline-track {
+        height: auto;
+        background: transparent;
+        border: none;
+      }
+      .timeline-bar {
+        position: static !important;
+        width: 100% !important;
+        left: auto !important;
+        height: 40px;
+      }
+      .floating-chat-btn {
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.84rem;
+      }
+      .floating-top-btn {
+        left: 1rem;
+        bottom: 1rem;
+        padding: 0.72rem;
+      }
+      .floating-top-btn span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN FIJA -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio - Ignacio Domínguez Ayllón">
+        <span class="brand-mark" aria-hidden="true">ID</span>
+        <span class="brand-text">
+          <span class="brand-name">Ignacio Domínguez Ayllón</span>
+          <span class="brand-role" data-i18n="navRole">ADE Digital y Data Science · Madrid</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links" id="desktopNavLinks">
+          <li><a href="#sobre-mi" class="nav-link" data-section="sobre-mi" data-i18n="navAbout">Sobre mí</a></li>
+          <li><a href="#como-funciona" class="nav-link" data-section="como-funciona" data-i18n="navHow">Cómo funciona</a></li>
+          <li><a href="#experiencia" class="nav-link" data-section="experiencia" data-i18n="navExp">Experiencia</a></li>
+          <li><a href="#habilidades" class="nav-link" data-section="habilidades" data-i18n="navSkills">Habilidades</a></li>
+          <li><a href="#proyectos" class="nav-link" data-section="proyectos" data-i18n="navProjects">Proyectos</a></li>
+          <li><a href="#educacion" class="nav-link" data-section="educacion" data-i18n="navEdu">Educación</a></li>
+          <li><a href="#contacto" class="nav-link" data-section="contacto" data-i18n="navContact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-icon-pill" id="cmdOpenBtn" title="Paleta de comandos (Ctrl+K)" aria-label="Abrir paleta de comandos">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+
+        <button type="button" class="btn-icon-pill" id="langToggleBtn" aria-label="Cambiar idioma">
+          <span id="langBadge">EN</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de progreso de scroll -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <ul>
+        <li><a href="#sobre-mi" data-section="sobre-mi" data-i18n="navAbout">Sobre mí</a></li>
+        <li><a href="#como-funciona" data-section="como-funciona" data-i18n="navHow">Cómo funciona</a></li>
+        <li><a href="#experiencia" data-section="experiencia" data-i18n="navExp">Experiencia</a></li>
+        <li><a href="#habilidades" data-section="habilidades" data-i18n="navSkills">Habilidades</a></li>
+        <li><a href="#proyectos" data-section="proyectos" data-i18n="navProjects">Proyectos</a></li>
+        <li><a href="#educacion" data-section="educacion" data-i18n="navEdu">Educación</a></li>
+        <li><a href="#contacto" data-section="contacto" data-i18n="navContact">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO TIPO HISTORIA -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-tag">MADRID · DATA &amp; BUSINESS</div>
+          <h1 class="hero-title" data-i18n="heroTitle">Hola, soy Ignacio.</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Estudiante de último curso de ADE Digital y Data Science en ESIC University (Madrid), centrado en análisis de datos, auditoría IT y negocio digital.
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-primary" id="heroAskBtn">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span data-i18n="heroAskBtn">Pregunta sobre mi perfil</span>
+            </button>
+            <a href="cv.pdf" download class="btn btn-secondary">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="heroDownloadCv">Descargar CV</span>
+            </a>
+          </div>
+
+          <div class="hero-availability">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span data-i18n="heroAvailability">Incorporación inmediata · Disponible por las mañanas en Madrid</span>
+          </div>
+        </div>
+
+        <!-- Reproductor Stories -->
+        <div class="story-card" aria-label="Reproductor de vídeos en formato historias">
+          <div class="story-progress-bars" id="storyBars">
+            <div class="story-bar-track" data-index="0" role="button" tabindex="0" aria-label="Vídeo 1">
+              <div class="story-bar-fill"></div>
+            </div>
+            <div class="story-bar-track" data-index="1" role="button" tabindex="0" aria-label="Vídeo 2">
+              <div class="story-bar-fill"></div>
+            </div>
+            <div class="story-bar-track" data-index="2" role="button" tabindex="0" aria-label="Vídeo 3">
+              <div class="story-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="story-header-overlay">
+            <span class="story-caption-pill" id="storyTitlePill">Elevator Pitch</span>
+            <span class="story-counter" id="storyCounter">1 / 3</span>
+          </div>
+
+          <div class="story-video-box">
+            <video id="storyVideo" playsinline muted preload="metadata" poster="foto.jpg">
+              <source src="videos/pitch.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="story-controls">
+            <div class="story-btn-group">
+              <button type="button" class="story-ctrl-btn" id="storyPrevBtn" aria-label="Vídeo anterior">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                <span data-i18n="storyPrev">Anterior</span>
+              </button>
+              <button type="button" class="story-ctrl-btn" id="storyPlayBtn" aria-label="Reproducir o pausar">
+                <span id="storyPlayLabel" data-i18n="storyPlay">Reproducir</span>
+              </button>
+              <button type="button" class="story-ctrl-btn" id="storyNextBtn" aria-label="Siguiente vídeo">
+                <span data-i18n="storyNext">Siguiente</span>
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <div class="story-btn-group">
+              <button type="button" class="story-ctrl-btn" id="storyMuteBtn" aria-label="Silenciar o activar sonido">
+                <span id="storyMuteLabel" data-i18n="storyUnmute">Activar sonido</span>
+              </button>
+            </div>
+          </div>
+          <div style="padding: 0 1rem 0.65rem; background:#fff; display:flex; justify-content:space-between; align-items:center;">
+            <span class="story-kbd-tip" data-i18n="storyKbdHint">Atajos: ← / → cambiar vídeo · Espacio pausar/reproducir</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE MÍ -->
+    <section id="sobre-mi" class="section section-subtle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="aboutEyebrow">Sobre mí</div>
+          <h2 class="section-title" data-i18n="aboutTitle">Visión de negocio y análisis de datos en un mismo perfil</h2>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-text">
+            <p class="about-highlight" data-i18n="aboutHighlight">
+              Soy Ignacio Domínguez Ayllón (Nacho), estudiante de 5º y último curso del Doble Grado en ADE Digital y Data Science en ESIC University (Madrid), impartido íntegramente en inglés.
+            </p>
+            <p data-i18n="aboutP1">
+              He combinado mi formación universitaria —que incluye un Erasmus en SKEMA Business School en Lille (Francia) entre enero y mayo de 2025— con distintas experiencias laborales desde 2023: desde hostelería y eventos hasta asesoramiento financiero en OVB Allfinanz, actividad como taxista con licencia desde septiembre de 2024 y prácticas de Auditoría IT en PwC revisando controles internos y análisis de datos para una entidad bancaria.
+            </p>
+            <p data-i18n="aboutP2">
+              Me motiva cómo la inteligencia artificial y los datos ayudan a las empresas a tomar mejores decisiones y a automatizar procesos. Busco prácticas o primer empleo en Madrid en Data Science, análisis de datos, consultoría o finanzas, con disponibilidad por las mañanas e incorporación inmediata.
+            </p>
+          </div>
+
+          <div class="stats-grid" aria-label="Cifras del perfil">
+            <div class="stat-card">
+              <div class="stat-value">4</div>
+              <div class="stat-label" data-i18n="statExp">Experiencias profesionales registradas</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">2023</div>
+              <div class="stat-label" data-i18n="statSince">Año desde el que trabajo</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">6</div>
+              <div class="stat-label" data-i18n="statLangs">Lenguajes técnicos (Python, SQL, R, JS, HTML, CSS)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">2</div>
+              <div class="stat-label" data-i18n="statIdiomas">Idiomas (Español nativo e Inglés B2)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3 data-i18n="pillar1Title">Datos y análisis</h3>
+            <p data-i18n="pillar1Desc">Formación en Data Science con conocimientos en Python, SQL, R y Excel avanzado, aplicados a pruebas de auditoría y análisis.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 data-i18n="pillar2Title">Auditoría IT y control</h3>
+            <p data-i18n="pillar2Desc">Experiencia como becario de Auditoría IT en PwC Madrid en revisión de controles generales de TI (ITGC) y controles internos.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3 data-i18n="pillar3Title">IA aplicada al negocio</h3>
+            <p data-i18n="pillar3Desc">Uso de Google Gemini (API REST), Google Antigravity y Google Vids para construir soluciones web y automatizar procesos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CÓMO FUNCIONA MI ASISTENTE IA -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="howEyebrow">Arquitectura del asistente</div>
+          <h2 class="section-title" data-i18n="howTitle">Cómo funciona mi asistente IA</h2>
+          <p class="section-lead" data-i18n="howLead">Un recorrido en 4 fases desde los datos de mi perfil hasta la respuesta en tu navegador, sin intermediarios ni claves expuestas.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="pipeline-steps" role="tablist" aria-label="Fases del asistente IA">
+            <div class="pipeline-line" aria-hidden="true">
+              <div class="pipeline-line-fill" id="pipelineLineFill"></div>
+            </div>
+
+            <button type="button" class="step-btn active" data-step="0" role="tab" aria-selected="true">
+              <span class="step-num">01</span>
+              <span class="step-title" data-i18n="step1Short">Mi perfil</span>
+            </button>
+            <button type="button" class="step-btn" data-step="1" role="tab" aria-selected="false">
+              <span class="step-num">02</span>
+              <span class="step-title" data-i18n="step2Short">System instruction</span>
+            </button>
+            <button type="button" class="step-btn" data-step="2" role="tab" aria-selected="false">
+              <span class="step-num">03</span>
+              <span class="step-title" data-i18n="step3Short">API de Gemini</span>
+            </button>
+            <button type="button" class="step-btn" data-step="3" role="tab" aria-selected="false">
+              <span class="step-num">04</span>
+              <span class="step-title" data-i18n="step4Short">Respuesta en el navegador</span>
+            </button>
+          </div>
+
+          <div class="pipeline-detail" id="pipelineDetail" role="tabpanel">
+            <div class="pipeline-detail-top">
+              <span class="phase-badge" id="phaseCounter">Fase 1 de 4</span>
+            </div>
+            <h3 id="phaseTitle">01 · Mi perfil como base de conocimiento</h3>
+            <p id="phaseDesc"></p>
+            <div class="pipeline-nav">
+              <button type="button" class="btn btn-secondary btn-sm" id="phasePrevBtn" data-i18n="phasePrev">Anterior</button>
+              <button type="button" class="btn btn-primary btn-sm" id="phaseNextBtn" data-i18n="phaseNext">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCIA -->
+    <section id="experiencia" class="section section-subtle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="expEyebrow">Trayectoria 2023 – 2027</div>
+          <h2 class="section-title" data-i18n="expTitle">Experiencia y formación en el tiempo</h2>
+          <p class="section-lead" data-i18n="expLead">Pulsa cualquiera de las barras del timeline para consultar los detalles, duración y responsabilidades de cada etapa.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="filter-row" role="group" aria-label="Filtrar timeline">
+            <button type="button" class="filter-pill active" data-exp-filter="all" data-i18n="filterAll">Todo</button>
+            <button type="button" class="filter-pill" data-exp-filter="work" data-i18n="filterWork">Trabajo</button>
+            <button type="button" class="filter-pill" data-exp-filter="edu" data-i18n="filterEdu">Estudios</button>
+          </div>
+
+          <div class="timeline-board">
+            <div class="timeline-years" aria-hidden="true">
+              <span data-i18n="tlStage">Etapa</span>
+              <span>2023</span>
+              <span>2024</span>
+              <span>2025</span>
+              <span>2026</span>
+              <span>2027</span>
+            </div>
+            <div class="timeline-rows" id="timelineRows"></div>
+          </div>
+
+          <article class="timeline-detail-card" id="timelineDetailCard" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MAPA EUROPA -->
+    <section id="mapa" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="mapEyebrow">Movilidad</div>
+          <h2 class="section-title" data-i18n="mapTitle">Estudiando y trabajando por Europa</h2>
+          <p class="section-lead" data-i18n="mapLead">Mis etapas académicas y profesionales entre Madrid (España) y Lille (Francia).</p>
+        </div>
+
+        <div class="map-layout reveal">
+          <div id="europeMap" class="map-frame" aria-label="Mapa interactivo de Madrid y Lille"></div>
+
+          <div class="city-cards">
+            <article class="city-card">
+              <div class="city-card-top">
+                <h3>Madrid, España</h3>
+                <span class="city-dates" data-i18n="madridDates">Base actual</span>
+              </div>
+              <ul>
+                <li data-i18n="madridItem1">Doble Grado en ADE Digital y Data Science en ESIC University (5º y último curso).</li>
+                <li data-i18n="madridItem2">Becario de Auditoría IT en PwC (octubre 2025 - abril 2026).</li>
+                <li data-i18n="madridItem3">Proyecto emprendedor en desarrollo para negocios locales de Pozuelo y Aravaca.</li>
+              </ul>
+              <div class="city-card-actions">
+                <button type="button" class="btn btn-secondary btn-sm city-ask-btn" data-prompt-es="¿Qué has hecho académica y profesionalmente en Madrid?" data-prompt-en="What have you done academically and professionally in Madrid?" data-i18n="askAiBtn">Pregúntale a la IA</button>
+              </div>
+            </article>
+
+            <article class="city-card">
+              <div class="city-card-top">
+                <h3>Lille, Francia</h3>
+                <span class="city-dates" data-i18n="lilleDates">Enero - Mayo 2025</span>
+              </div>
+              <ul>
+                <li data-i18n="lilleItem1">Estancia Erasmus en SKEMA Business School.</li>
+                <li data-i18n="lilleItem2">Adaptabilidad en un entorno académico internacional.</li>
+              </ul>
+              <div class="city-card-actions">
+                <button type="button" class="btn btn-secondary btn-sm city-ask-btn" data-prompt-es="¿Cómo fue tu Erasmus en SKEMA Business School en Lille?" data-prompt-en="Tell me about your Erasmus at SKEMA Business School in Lille." data-i18n="askAiBtn">Pregúntale a la IA</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HABILIDADES -->
+    <section id="habilidades" class="section section-subtle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="skillsEyebrow">Stack técnico</div>
+          <h2 class="section-title" data-i18n="skillsTitle">Habilidades técnicas</h2>
+          <p class="section-lead" data-i18n="skillsLead">Filtra por categoría y pulsa cualquier tarjeta para ver su contexto de uso según mi perfil.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="filter-row" id="skillFilters"></div>
+          <div class="skills-grid" id="skillsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROYECTOS -->
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="projEyebrow">Iniciativas</div>
+          <h2 class="section-title" data-i18n="projTitle">Proyectos</h2>
+          <p class="section-lead" data-i18n="projLead">Proyectos realizados en prácticas, desarrollo web con IA y emprendimiento local.</p>
+        </div>
+
+        <div class="projects-grid reveal" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. EDUCACIÓN -->
+    <section id="educacion" class="section section-subtle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="eduEyebrow">Formación</div>
+          <h2 class="section-title" data-i18n="eduTitle">Educación, certificaciones e idiomas</h2>
+        </div>
+
+        <div class="edu-grid reveal">
+          <article class="edu-card">
+            <div class="edu-card-meta" data-i18n="esicMeta">5º y último curso (impartido en inglés)</div>
+            <h3 data-i18n="esicTitle">Doble Grado en Administración y Dirección de Empresas (ADE) Digital y Data Science</h3>
+            <div class="edu-school">ESIC University · Madrid, España</div>
+            <p data-i18n="esicDesc">Formación universitaria que une la visión empresarial de ADE Digital con la base técnica de Data Science.</p>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-card-meta" data-i18n="skemaMeta">Enero - Mayo de 2025 · Erasmus</div>
+            <h3 data-i18n="skemaTitle">Programa Erasmus</h3>
+            <div class="edu-school">SKEMA Business School · Lille, Francia</div>
+            <p data-i18n="skemaDesc">Experiencia internacional en Francia que reforzó mi capacidad de adaptación en entornos nuevos.</p>
+          </article>
+        </div>
+
+        <div class="edu-grid reveal">
+          <article class="edu-card">
+            <div class="edu-card-meta" data-i18n="certMeta">Certificación · 2024</div>
+            <h3>HubSpot Academy — Marketing Digital</h3>
+            <p data-i18n="certDesc">Certificación obtenida en 2024.</p>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-card-meta" data-i18n="langMeta">Idiomas</div>
+            <h3 data-i18n="langTitle">Español e Inglés</h3>
+            <p data-i18n="langDesc">Español: nativo. Inglés: B2 (el grado se imparte íntegramente en inglés).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. CONTACTO (FONDO AZUL MARINO) -->
+  <section id="contacto" class="contact-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow" data-i18n="contactEyebrow">Contacto</div>
+        <h2 class="section-title" data-i18n="contactTitle">Hablemos</h2>
+        <p class="section-lead" data-i18n="contactLead">Disponible en Madrid por las mañanas e incorporación inmediata para prácticas o primer empleo.</p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div class="contact-info-card">
+          <div class="contact-row">
+            <div>
+              <div class="contact-label" data-i18n="contactEmailLbl">Email de contacto</div>
+              <div class="contact-value" id="contactEmailText">[PEGAR EMAIL]</div>
+            </div>
+            <button type="button" class="btn-ghost-light" id="copyEmailBtn">
+              <span id="copyEmailLabel" data-i18n="copyBtn">Copiar</span>
+            </button>
+          </div>
+
+          <div class="contact-row">
+            <div>
+              <div class="contact-label" data-i18n="contactLocationLbl">Ubicación y zona horaria</div>
+              <div class="contact-value">Madrid, España (CET)</div>
+            </div>
+            <div>
+              <div class="contact-label" data-i18n="contactClockLbl">Hora en Madrid</div>
+              <div class="contact-value" id="madridClock">--:--:--</div>
+            </div>
+          </div>
+
+          <div class="contact-links-bar">
+            <a href="#contacto" id="contactLinkedinLink" class="btn-ghost-light" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href="#contacto" id="contactGithubLink" class="btn-ghost-light" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="cv.pdf" download class="btn btn-white btn-sm" data-i18n="contactDownloadCv">
+              Descargar CV (PDF)
+            </a>
+          </div>
+          <div id="contactLinkNotice" style="font-size:0.8rem; color:#BFDBFE; min-height:1.1rem;"></div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 data-i18n="formTitle">Enviar mensaje</h3>
+          <form id="mailtoForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="mailName" data-i18n="formName">Nombre</label>
+                <input type="text" id="mailName" required>
+              </div>
+              <div class="form-field">
+                <label for="mailEmail" data-i18n="formEmail">Email</label>
+                <input type="email" id="mailEmail" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="mailSubject" data-i18n="formSubject">Asunto</label>
+              <input type="text" id="mailSubject" required>
+            </div>
+            <div class="form-field">
+              <label for="mailBody" data-i18n="formMsg">Mensaje</label>
+              <textarea id="mailBody" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="formSubmit">Abrir en cliente de correo</button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>Ignacio Domínguez Ayllón (Nacho) · Madrid, España</span>
+        <span data-i18n="footerNote">Portfolio interactivo basado exclusivamente en perfil_cv.txt · GitHub Pages</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- BOTONES FLOTANTES -->
+  <button type="button" class="floating-top-btn" id="backToTopBtn" aria-label="Volver arriba">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+    <span data-i18n="backToTop">Volver arriba</span>
+  </button>
+
+  <button type="button" class="floating-chat-btn" id="floatingChatBtn" aria-label="Abrir asistente IA">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span data-i18n="floatingAsk">Pregunta sobre mi perfil</span>
+  </button>
+
+  <!-- PANEL LATERAL DEL CHAT IA -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="chat-drawer" id="chatDrawer" role="dialog" aria-modal="true" aria-labelledby="chatDrawerTitle">
+    <div class="chat-drawer-header">
+      <div class="chat-agent-meta">
+        <div class="chat-avatar-badge">ID</div>
+        <div>
+          <h2 id="chatDrawerTitle" data-i18n="chatTitle">Asistente virtual de Ignacio</h2>
+          <span class="chat-model-badge" id="activeModelTag">gemini-3.5-flash-lite</span>
+        </div>
+      </div>
+
+      <div class="chat-header-actions">
+        <button type="button" class="chat-icon-btn" id="toggleSettingsBtn" title="Configurar Gemini API Key" aria-label="Configurar Gemini API Key" aria-expanded="false">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="chat-icon-btn" id="closeChatBtn" title="Cerrar chat" aria-label="Cerrar chat">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Configuración de API Key dentro del engranaje -->
+    <div class="api-settings-panel" id="apiSettingsPanel">
+      <div class="api-settings-top">
+        <strong data-i18n="apiTitle">Gemini API Key (localStorage)</strong>
+        <span class="key-status-pill missing" id="keyStatusBadge" data-i18n="apiMissing">Sin clave</span>
+      </div>
+      <p class="api-settings-help" data-i18n="apiHelp">
+        La clave se guarda solo en tu navegador (localStorage) y nunca en el código. Obtén una gratis en <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
+      </p>
+      <div class="api-key-row">
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." autocomplete="off" aria-label="Gemini API Key">
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleKeyVisibility" title="Mostrar u ocultar clave">👁</button>
+      </div>
+      <div class="api-key-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="saveKeyBtn" data-i18n="saveBtn">Guardar</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="deleteKeyBtn" data-i18n="deleteBtn">Borrar</button>
+      </div>
+      <div class="api-feedback" id="configFeedback"></div>
+    </div>
+
+    <!-- Mensajes -->
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg assistant">
+        <div class="chat-msg-avatar">ID</div>
+        <div class="chat-bubble" id="chatWelcomeBubble">
+          <p>Hola, soy el asistente virtual de <strong>Ignacio Domínguez Ayllón (Nacho)</strong>. Respondo únicamente con los datos de su perfil profesional. ¿En qué puedo ayudarte?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicador pensando -->
+    <div class="thinking-row" id="thinkingIndicator">
+      <div class="thinking-dots"><span></span><span></span><span></span></div>
+      <span data-i18n="chatThinking">Pensando...</span>
+    </div>
+
+    <!-- Preguntas sugeridas -->
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button type="button" class="suggestion-chip" data-prompt-es="¿Qué experiencia tienes en programación e IA?" data-prompt-en="What experience do you have in programming and AI?">¿Qué experiencia tienes en programación e IA?</button>
+      <button type="button" class="suggestion-chip" data-prompt-es="Explícame el proyecto más difícil en el que has trabajado" data-prompt-en="Tell me about the most challenging project you have worked on">Explícame el proyecto más difícil en el que has trabajado</button>
+      <button type="button" class="suggestion-chip" data-prompt-es="¿Cuál es tu disponibilidad?" data-prompt-en="What is your availability?">¿Cuál es tu disponibilidad?</button>
+    </div>
+
+    <!-- Input del chat -->
+    <div class="chat-input-bar">
+      <form class="chat-input-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Escribe tu pregunta..." autocomplete="off" aria-label="Escribe tu pregunta">
+        <button type="submit" class="chat-send-btn" id="sendBtn" aria-label="Enviar mensaje">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- PALETA DE COMANDOS (CTRL+K) -->
+  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cmdSearchInput" placeholder="Ir a sección o acción... (Esc para cerrar)" autocomplete="off">
+      </div>
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    // =====================================================
+    // 1. FUENTE DE VERDAD ÚNICA: perfil_cv.txt
+    // =====================================================
+    const PERFIL_CV_TEXT = `PERFIL PROFESIONAL - IGNACIO DOMÍNGUEZ AYLLÓN
+(Base de conocimiento para el asistente virtual del CV interactivo)
+
+== DATOS BÁSICOS ==
+Nombre: Ignacio Domínguez Ayllón (Nacho)
+Titular profesional: Estudiante de último curso de ADE Digital y Data Science | Análisis de datos, auditoría IT y negocio digital
+Ciudad: Madrid, España
+LinkedIn: [PEGAR URL DE LINKEDIN]
+GitHub: [PEGAR URL DE GITHUB]
+Email de contacto: [PEGAR EMAIL]
+
+== FORMACIÓN ACADÉMICA ==
+- Doble Grado en Administración y Dirección de Empresas (ADE) Digital y Data Science, impartido en inglés. ESIC University, Madrid. Actualmente en 5º y último curso.
+- Erasmus en SKEMA Business School, Lille (Francia), de enero a mayo de 2025.
+- Asignaturas relevantes: [AÑADIR 3-4, p. ej. Machine Learning, Bases de datos, Estadística, Marketing Digital]
+
+== EXPERIENCIA PROFESIONAL ==
+1. Becario de Auditoría IT - PwC, Madrid (octubre 2025 - abril 2026)
+   - Revisión de controles generales de TI (ITGC) y controles internos.
+   - Análisis de datos para pruebas de auditoría.
+   - Cliente: una entidad del sector bancario.
+2. Becario Consultor Financiero - OVB Allfinanz (junio 2024 - enero 2025)
+   - Asesoramiento financiero a clientes particulares.
+3. Taxista con licencia (desde septiembre 2024)
+   - Trato directo con clientes, autonomía y gestión del propio tiempo.
+4. Camarero en eventos y en Telepizza (2023 - 2024)
+   - Trabajo en equipo bajo presión y atención al cliente.
+
+== HABILIDADES TÉCNICAS ==
+- Lenguajes: Python, SQL, R, JavaScript, HTML, CSS.
+- Herramientas: Microsoft Office (Excel avanzado, PowerPoint, Word).
+- IA: Google Gemini (API REST), Google Antigravity, herramientas de IA generativa de vídeo (Google Vids).
+- Despliegue: Git y GitHub Pages.
+
+== PROYECTOS ==
+1. Análisis de datos en auditoría IT (PwC): uso de análisis de datos para revisar controles internos y ITGC de un cliente bancario. [AÑADIR 1 FRASE: herramienta usada (Excel, SQL, Python...) y resultado]
+2. CV web interactivo con IA (este proyecto): web personal desplegada en GitHub Pages con tres vídeos creados en Google Vids y un asistente conversacional basado en Gemini 2.5 Flash, con su perfil como contexto. Desarrollada con Google Antigravity; la API Key se gestiona solo desde el navegador (localStorage) y nunca está en el código.
+3. Proyecto emprendedor (en desarrollo): servicio de vídeos promocionales creados con IA y páginas web para negocios locales sin presencia digital (restaurantes y peluquerías de Pozuelo y Aravaca, Madrid).
+
+== IDIOMAS ==
+- Español: nativo.
+- Inglés: B2 (el grado se imparte íntegramente en inglés).
+
+== CERTIFICACIONES ==
+- HubSpot Academy - Marketing Digital (2024).
+
+== HABILIDADES BLANDAS ==
+- Trabajo en equipo (hostelería, eventos, proyectos de grupo en la universidad).
+- Adaptabilidad (Erasmus en Francia; compaginar estudios con trabajo).
+- Orientación al cliente y comunicación.
+
+== MOTIVACIÓN POR LA IA ==
+Le interesa cómo la IA y los datos ayudan a las empresas a tomar mejores decisiones y a automatizar procesos. Une la visión de negocio (ADE) con la técnica (Data Science).
+
+== DISPONIBILIDAD ==
+- Busca prácticas o primer empleo en Madrid, en Data Science, análisis de datos, consultoría o finanzas.
+- Disponible por las mañanas (las clases son por la tarde).
+- Modalidad: [CONFIRMAR: presencial / híbrido / remoto]
+- Incorporación: inmediata.
+
+== LO QUE EL ASISTENTE NO SABE ==
+Salario esperado, datos personales (dirección, teléfono, edad), opiniones personales o cualquier dato que no aparezca arriba. Ante esas preguntas, el asistente debe decir con educación que no dispone de esa información e invitar a contactar con Ignacio por LinkedIn o email.`;
+
+    const PROFILE_LINKS = {
+      linkedin: '[PEGAR URL DE LINKEDIN]',
+      github: '[PEGAR URL DE GITHUB]',
+      email: '[PEGAR EMAIL]'
+    };
+
+    const SYSTEM_INSTRUCTION = `Eres el asistente virtual de Ignacio Domínguez Ayllón (Nacho).
+Reglas obligatorias:
+1. Responde siempre en primera persona como asistente de Ignacio, con tono profesional.
+2. Máximo 120 palabras por respuesta. Sé claro y directo.
+3. Usa ÚNICAMENTE los datos contenidos en el perfil profesional de Ignacio proporcionado abajo.
+4. Si algo no está en el perfil (salario esperado, dirección, teléfono, edad, opiniones u otros datos ausentes), di educadamente que no dispones de esa información y sugiere contactar con Ignacio por LinkedIn o email.
+5. No inventes datos, cifras, tecnologías ni enlaces.
+6. No nombres clientes específicos (menciona solo "una entidad del sector bancario" si aplica).
+7. Responde siempre en el mismo idioma en que te pregunten.
+
+PERFIL COMPLETO:
+"""
+${PERFIL_CV_TEXT}
+"""`;
+
+    // =====================================================
+    // 2. TRADUCCIONES ES / EN (solo UI, mismos datos)
+    // =====================================================
+    let currentLang = 'es';
+
+    const I18N = {
+      es: {
+        navRole: 'ADE Digital y Data Science · Madrid',
+        navAbout: 'Sobre mí',
+        navHow: 'Cómo funciona',
+        navExp: 'Experiencia',
+        navSkills: 'Habilidades',
+        navProjects: 'Proyectos',
+        navEdu: 'Educación',
+        navContact: 'Contacto',
+        heroTitle: 'Hola, soy Ignacio.',
+        heroSubtitle: 'Estudiante de último curso de ADE Digital y Data Science en ESIC University (Madrid), centrado en análisis de datos, auditoría IT y negocio digital.',
+        heroAskBtn: 'Pregunta sobre mi perfil',
+        heroDownloadCv: 'Descargar CV',
+        heroAvailability: 'Incorporación inmediata · Disponible por las mañanas en Madrid',
+        storyPrev: 'Anterior',
+        storyNext: 'Siguiente',
+        storyPlay: 'Reproducir',
+        storyPause: 'Pausar',
+        storyMute: 'Silenciar',
+        storyUnmute: 'Activar sonido',
+        storyKbdHint: 'Atajos: ← / → cambiar vídeo · Espacio pausar/reproducir',
+        aboutEyebrow: 'Sobre mí',
+        aboutTitle: 'Visión de negocio y análisis de datos en un mismo perfil',
+        aboutHighlight: 'Soy Ignacio Domínguez Ayllón (Nacho), estudiante de 5º y último curso del Doble Grado en ADE Digital y Data Science en ESIC University (Madrid), impartido íntegramente en inglés.',
+        aboutP1: 'He combinado mi formación universitaria —que incluye un Erasmus en SKEMA Business School en Lille (Francia) entre enero y mayo de 2025— con distintas experiencias laborales desde 2023: desde hostelería y eventos hasta asesoramiento financiero en OVB Allfinanz, actividad como taxista con licencia desde septiembre de 2024 y prácticas de Auditoría IT en PwC revisando controles internos y análisis de datos para una entidad bancaria.',
+        aboutP2: 'Me motiva cómo la inteligencia artificial y los datos ayudan a las empresas a tomar mejores decisiones y a automatizar procesos. Busco prácticas o primer empleo en Madrid en Data Science, análisis de datos, consultoría o finanzas, con disponibilidad por las mañanas e incorporación inmediata.',
+        statExp: 'Experiencias profesionales registradas',
+        statSince: 'Año desde el que trabajo',
+        statLangs: 'Lenguajes técnicos (Python, SQL, R, JS, HTML, CSS)',
+        statIdiomas: 'Idiomas (Español nativo e Inglés B2)',
+        pillar1Title: 'Datos y análisis',
+        pillar1Desc: 'Formación en Data Science con conocimientos en Python, SQL, R y Excel avanzado, aplicados a pruebas de auditoría y análisis.',
+        pillar2Title: 'Auditoría IT y control',
+        pillar2Desc: 'Experiencia como becario de Auditoría IT en PwC Madrid en revisión de controles generales de TI (ITGC) y controles internos.',
+        pillar3Title: 'IA aplicada al negocio',
+        pillar3Desc: 'Uso de Google Gemini (API REST), Google Antigravity y Google Vids para construir soluciones web y automatizar procesos.',
+        howEyebrow: 'Arquitectura del asistente',
+        howTitle: 'Cómo funciona mi asistente IA',
+        howLead: 'Un recorrido en 4 fases desde los datos de mi perfil hasta la respuesta en tu navegador, sin intermediarios ni claves expuestas.',
+        step1Short: 'Mi perfil',
+        step2Short: 'System instruction',
+        step3Short: 'API de Gemini',
+        step4Short: 'Respuesta en el navegador',
+        phasePrev: 'Anterior',
+        phaseNext: 'Siguiente',
+        expEyebrow: 'Trayectoria 2023 – 2027',
+        expTitle: 'Experiencia y formación en el tiempo',
+        expLead: 'Pulsa cualquiera de las barras del timeline para consultar los detalles, duración y responsabilidades de cada etapa.',
+        filterAll: 'Todo',
+        filterWork: 'Trabajo',
+        filterEdu: 'Estudios',
+        tlStage: 'Etapa',
+        mapEyebrow: 'Movilidad',
+        mapTitle: 'Estudiando y trabajando por Europa',
+        mapLead: 'Mis etapas académicas y profesionales entre Madrid (España) y Lille (Francia).',
+        madridDates: 'Base actual',
+        madridItem1: 'Doble Grado en ADE Digital y Data Science en ESIC University (5º y último curso).',
+        madridItem2: 'Becario de Auditoría IT en PwC (octubre 2025 - abril 2026).',
+        madridItem3: 'Proyecto emprendedor en desarrollo para negocios locales de Pozuelo y Aravaca.',
+        lilleDates: 'Enero - Mayo 2025',
+        lilleItem1: 'Estancia Erasmus en SKEMA Business School.',
+        lilleItem2: 'Adaptabilidad en un entorno académico internacional.',
+        askAiBtn: 'Pregúntale a la IA',
+        skillsEyebrow: 'Stack técnico',
+        skillsTitle: 'Habilidades técnicas',
+        skillsLead: 'Filtra por categoría y pulsa cualquier tarjeta para ver su contexto de uso según mi perfil.',
+        projEyebrow: 'Iniciativas',
+        projTitle: 'Proyectos',
+        projLead: 'Proyectos realizados en prácticas, desarrollo web con IA y emprendimiento local.',
+        eduEyebrow: 'Formación',
+        eduTitle: 'Educación, certificaciones e idiomas',
+        esicMeta: '5º y último curso (impartido en inglés)',
+        esicTitle: 'Doble Grado en Administración y Dirección de Empresas (ADE) Digital y Data Science',
+        esicDesc: 'Formación universitaria que une la visión empresarial de ADE Digital con la base técnica de Data Science.',
+        skemaMeta: 'Enero - Mayo de 2025 · Erasmus',
+        skemaTitle: 'Programa Erasmus',
+        skemaDesc: 'Experiencia internacional en Francia que reforzó mi capacidad de adaptación en entornos nuevos.',
+        certMeta: 'Certificación · 2024',
+        certDesc: 'Certificación obtenida en 2024.',
+        langMeta: 'Idiomas',
+        langTitle: 'Español e Inglés',
+        langDesc: 'Español: nativo. Inglés: B2 (el grado se imparte íntegramente en inglés).',
+        contactEyebrow: 'Contacto',
+        contactTitle: 'Hablemos',
+        contactLead: 'Disponible en Madrid por las mañanas e incorporación inmediata para prácticas o primer empleo.',
+        contactEmailLbl: 'Email de contacto',
+        copyBtn: 'Copiar',
+        copiedBtn: 'Copiado',
+        contactLocationLbl: 'Ubicación y zona horaria',
+        contactClockLbl: 'Hora en Madrid',
+        contactDownloadCv: 'Descargar CV (PDF)',
+        formTitle: 'Enviar mensaje',
+        formName: 'Nombre',
+        formEmail: 'Email',
+        formSubject: 'Asunto',
+        formMsg: 'Mensaje',
+        formSubmit: 'Abrir en cliente de correo',
+        footerNote: 'Portfolio interactivo basado exclusivamente en perfil_cv.txt · GitHub Pages',
+        backToTop: 'Volver arriba',
+        floatingAsk: 'Pregunta sobre mi perfil',
+        chatTitle: 'Asistente virtual de Ignacio',
+        apiTitle: 'Gemini API Key (localStorage)',
+        apiMissing: 'Sin clave',
+        apiConfigured: 'Clave activa',
+        saveBtn: 'Guardar',
+        deleteBtn: 'Borrar',
+        chatThinking: 'Pensando...',
+        chatPlaceholder: 'Escribe tu pregunta...',
+        cmdPlaceholder: 'Ir a sección o acción... (Esc para cerrar)'
+      },
+      en: {
+        navRole: 'Digital BBA & Data Science · Madrid',
+        navAbout: 'About me',
+        navHow: 'How it works',
+        navExp: 'Experience',
+        navSkills: 'Skills',
+        navProjects: 'Projects',
+        navEdu: 'Education',
+        navContact: 'Contact',
+        heroTitle: "Hi, I'm Ignacio.",
+        heroSubtitle: 'Final-year student of Digital Business Administration (BBA) & Data Science at ESIC University (Madrid), focused on data analysis, IT audit, and digital business.',
+        heroAskBtn: 'Ask about my profile',
+        heroDownloadCv: 'Download CV',
+        heroAvailability: 'Immediate availability · Available mornings in Madrid',
+        storyPrev: 'Prev',
+        storyNext: 'Next',
+        storyPlay: 'Play',
+        storyPause: 'Pause',
+        storyMute: 'Mute',
+        storyUnmute: 'Unmute',
+        storyKbdHint: 'Shortcuts: ← / → switch video · Space play/pause',
+        aboutEyebrow: 'About me',
+        aboutTitle: 'Business vision and data analysis in one profile',
+        aboutHighlight: "I'm Ignacio Domínguez Ayllón (Nacho), a 5th- and final-year student in the Double Degree in Digital BBA and Data Science at ESIC University (Madrid), taught entirely in English.",
+        aboutP1: 'I have combined my university studies —including an Erasmus exchange at SKEMA Business School in Lille (France) from January to May 2025— with work experience since 2023: from hospitality and events to financial advising at OVB Allfinanz, working as a licensed taxi driver since September 2024, and an IT Audit internship at PwC reviewing internal controls and data analysis for a banking institution.',
+        aboutP2: 'I am motivated by how AI and data help companies make better decisions and automate processes. I am seeking an internship or entry-level role in Madrid in Data Science, data analysis, consulting, or finance, with morning availability and immediate start.',
+        statExp: 'Professional experiences listed',
+        statSince: 'Year I started working',
+        statLangs: 'Technical languages (Python, SQL, R, JS, HTML, CSS)',
+        statIdiomas: 'Languages (Native Spanish & B2 English)',
+        pillar1Title: 'Data & Analytics',
+        pillar1Desc: 'Data Science training with knowledge of Python, SQL, R, and advanced Excel applied to audit testing and analysis.',
+        pillar2Title: 'IT Audit & Controls',
+        pillar2Desc: 'IT Audit Intern experience at PwC Madrid reviewing IT General Controls (ITGC) and internal controls.',
+        pillar3Title: 'AI Applied to Business',
+        pillar3Desc: 'Using Google Gemini (REST API), Google Antigravity, and Google Vids to build web solutions and automate workflows.',
+        howEyebrow: 'Assistant architecture',
+        howTitle: 'How my AI assistant works',
+        howLead: 'A 4-stage flow from my profile data to the answer in your browser, with no intermediary servers or exposed keys.',
+        step1Short: 'My profile',
+        step2Short: 'System instruction',
+        step3Short: 'Gemini API',
+        step4Short: 'Answer in browser',
+        phasePrev: 'Previous',
+        phaseNext: 'Next',
+        expEyebrow: 'Timeline 2023 – 2027',
+        expTitle: 'Experience and education over time',
+        expLead: 'Click any bar on the timeline to inspect details, calculated duration, and responsibilities from my profile.',
+        filterAll: 'All',
+        filterWork: 'Work',
+        filterEdu: 'Education',
+        tlStage: 'Stage',
+        mapEyebrow: 'Mobility',
+        mapTitle: 'Studying and working across Europe',
+        mapLead: 'My academic and professional stages between Madrid (Spain) and Lille (France).',
+        madridDates: 'Current base',
+        madridItem1: 'Double Degree in Digital BBA & Data Science at ESIC University (5th and final year).',
+        madridItem2: 'IT Audit Intern at PwC (October 2025 - April 2026).',
+        madridItem3: 'Entrepreneurial project in development for local businesses in Pozuelo and Aravaca.',
+        lilleDates: 'January - May 2025',
+        lilleItem1: 'Erasmus exchange at SKEMA Business School.',
+        lilleItem2: 'Adaptability in an international academic environment.',
+        askAiBtn: 'Ask the AI',
+        skillsEyebrow: 'Technical stack',
+        skillsTitle: 'Technical skills',
+        skillsLead: 'Filter by category and click any card to view its usage context from my profile.',
+        projEyebrow: 'Initiatives',
+        projTitle: 'Projects',
+        projLead: 'Projects carried out during internships, AI web development, and local entrepreneurship.',
+        eduEyebrow: 'Education',
+        eduTitle: 'Education, certifications & languages',
+        esicMeta: '5th and final year (taught in English)',
+        esicTitle: 'Double Degree in Digital Business Administration (BBA) & Data Science',
+        esicDesc: 'University program combining business management with technical Data Science foundations.',
+        skemaMeta: 'January - May 2025 · Erasmus',
+        skemaTitle: 'Erasmus Program',
+        skemaDesc: 'International experience in France strengthening adaptability in new environments.',
+        certMeta: 'Certification · 2024',
+        certDesc: 'Certification earned in 2024.',
+        langMeta: 'Languages',
+        langTitle: 'Spanish & English',
+        langDesc: 'Spanish: native. English: B2 (degree taught entirely in English).',
+        contactEyebrow: 'Contact',
+        contactTitle: "Let's talk",
+        contactLead: 'Available mornings in Madrid with immediate availability for internships or an entry-level role.',
+        contactEmailLbl: 'Contact email',
+        copyBtn: 'Copy',
+        copiedBtn: 'Copied',
+        contactLocationLbl: 'Location & time zone',
+        contactClockLbl: 'Time in Madrid',
+        contactDownloadCv: 'Download CV (PDF)',
+        formTitle: 'Send a message',
+        formName: 'Name',
+        formEmail: 'Email',
+        formSubject: 'Subject',
+        formMsg: 'Message',
+        formSubmit: 'Open in email client',
+        footerNote: 'Interactive portfolio built solely from perfil_cv.txt · GitHub Pages',
+        backToTop: 'Back to top',
+        floatingAsk: 'Ask about my profile',
+        chatTitle: "Ignacio's virtual assistant",
+        apiTitle: 'Gemini API Key (localStorage)',
+        apiMissing: 'No key',
+        apiConfigured: 'Key active',
+        saveBtn: 'Save',
+        deleteBtn: 'Delete',
+        chatThinking: 'Thinking...',
+        chatPlaceholder: 'Write your question...',
+        cmdPlaceholder: 'Jump to section or action... (Esc to close)'
+      }
+    };
+
+    // =====================================================
+    // 3. UTILIDADES Y SCROLL / NAV / CTRL+K
+    // =====================================================
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+
+    function updateScrollUI() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      scrollProgressBar.style.width = `${pct}%`;
+      backToTopBtn.classList.toggle('visible', window.scrollY > 420);
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const open = mobileNavDrawer.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    mobileNavDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNavDrawer.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Active section highlight on scroll
+    const navAnchors = document.querySelectorAll('.nav-link, .mobile-nav-drawer a');
+    const sections = ['sobre-mi', 'como-funciona', 'experiencia', 'habilidades', 'proyectos', 'educacion', 'contacto']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navAnchors.forEach(a => a.classList.toggle('active', a.dataset.section === id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    sections.forEach(sec => sectionObserver.observe(sec));
+
+    // Scroll reveal animations
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // =====================================================
+    // 4. HERO STORIES VIDEO PLAYER
+    // =====================================================
+    const STORIES = [
+      { src: 'videos/pitch.mp4', titleEs: 'Elevator Pitch', titleEn: 'Elevator Pitch' },
+      { src: 'videos/proyecto.mp4', titleEs: 'Proyecto destacado', titleEn: 'Featured Project' },
+      { src: 'videos/habilidades.mp4', titleEs: 'Habilidades y motivación en IA', titleEn: 'Skills & Motivation in AI' }
+    ];
+
+    const storyVideo = document.getElementById('storyVideo');
+    const storyBars = document.querySelectorAll('.story-bar-track');
+    const storyTitlePill = document.getElementById('storyTitlePill');
+    const storyCounter = document.getElementById('storyCounter');
+    const storyPrevBtn = document.getElementById('storyPrevBtn');
+    const storyPlayBtn = document.getElementById('storyPlayBtn');
+    const storyPlayLabel = document.getElementById('storyPlayLabel');
+    const storyNextBtn = document.getElementById('storyNextBtn');
+    const storyMuteBtn = document.getElementById('storyMuteBtn');
+    const storyMuteLabel = document.getElementById('storyMuteLabel');
+
+    let currentStory = 0;
+
+    function updateStoryBars() {
+      const duration = storyVideo.duration && isFinite(storyVideo.duration) ? storyVideo.duration : 0;
+      const pct = duration > 0 ? Math.min(100, (storyVideo.currentTime / duration) * 100) : 0;
+
+      storyBars.forEach((track, idx) => {
+        const fill = track.querySelector('.story-bar-fill');
+        if (idx < currentStory) fill.style.width = '100%';
+        else if (idx === currentStory) fill.style.width = `${pct}%`;
+        else fill.style.width = '0%';
+      });
+    }
+
+    function updateStoryLabels() {
+      const t = I18N[currentLang];
+      const item = STORIES[currentStory];
+      storyTitlePill.textContent = currentLang === 'es' ? item.titleEs : item.titleEn;
+      storyCounter.textContent = `${currentStory + 1} / ${STORIES.length}`;
+      storyPlayLabel.textContent = storyVideo.paused ? t.storyPlay : t.storyPause;
+      storyMuteLabel.textContent = storyVideo.muted ? t.storyUnmute : t.storyMute;
+    }
+
+    function loadStory(index, autoPlay = true) {
+      currentStory = (index + STORIES.length) % STORIES.length;
+      storyVideo.src = STORIES[currentStory].src;
+      storyVideo.load();
+      updateStoryBars();
+      updateStoryLabels();
+      if (autoPlay) {
+        storyVideo.play().catch(() => updateStoryLabels());
+      }
+    }
+
+    storyVideo.addEventListener('timeupdate', updateStoryBars);
+    storyVideo.addEventListener('play', updateStoryLabels);
+    storyVideo.addEventListener('pause', updateStoryLabels);
+    storyVideo.addEventListener('ended', () => loadStory(currentStory + 1, true));
+
+    storyPrevBtn.addEventListener('click', () => loadStory(currentStory - 1, true));
+    storyNextBtn.addEventListener('click', () => loadStory(currentStory + 1, true));
+
+    storyPlayBtn.addEventListener('click', () => {
+      if (storyVideo.paused) storyVideo.play().catch(() => {});
+      else storyVideo.pause();
+    });
+
+    storyMuteBtn.addEventListener('click', () => {
+      storyVideo.muted = !storyVideo.muted;
+      updateStoryLabels();
+    });
+
+    storyBars.forEach((track, idx) => {
+      track.addEventListener('click', () => loadStory(idx, true));
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          loadStory(idx, true);
+        }
+      });
+    });
+
+    // Keyboard shortcuts for stories (Left/Right/Space) + Ctrl+K
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCommandPalette();
+        return;
+      }
+      if (e.key === 'Escape') {
+        closeCommandPalette();
+        closeChatDrawer();
+        return;
+      }
+
+      const tag = document.activeElement?.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if (isTyping || cmdOverlay.classList.contains('open') || chatDrawer.classList.contains('open')) return;
+
+      if (e.key === 'ArrowRight') {
+        loadStory(currentStory + 1, true);
+      } else if (e.key === 'ArrowLeft') {
+        loadStory(currentStory - 1, true);
+      } else if (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'A') {
+        e.preventDefault();
+        if (storyVideo.paused) storyVideo.play().catch(() => {});
+        else storyVideo.pause();
+      }
+    });
+
+    // =====================================================
+    // 5. CÓMO FUNCIONA (4 PASOS INTERACTIVOS)
+    // =====================================================
+    const PIPELINE_STEPS = [
+      {
+        titleEs: '01 · Mi perfil como base de conocimiento',
+        titleEn: '01 · My profile as the knowledge base',
+        descEs: 'Toda la información del asistente procede exclusivamente de perfil_cv.txt: formación en ESIC y SKEMA, experiencia en PwC, OVB Allfinanz y otros trabajos, habilidades técnicas, proyectos, idiomas y disponibilidad.',
+        descEn: 'All assistant knowledge comes strictly from perfil_cv.txt: education at ESIC and SKEMA, experience at PwC, OVB Allfinanz and other roles, technical skills, projects, languages, and availability.'
+      },
+      {
+        titleEs: '02 · System instruction con reglas estrictas',
+        titleEn: '02 · System instruction with strict rules',
+        descEs: 'El perfil completo se inyecta en system_instruction junto con reglas fijas: responder en primera persona como asistente de Ignacio, máximo 120 palabras, no inventar datos, no nombrar clientes y responder en el idioma de la pregunta.',
+        descEn: 'The full profile is injected into system_instruction with strict rules: answer in first person as Ignacio’s assistant, max 120 words, invent nothing, never name clients, and reply in the user’s language.'
+      },
+      {
+        titleEs: '03 · Llamada directa a la API REST de Gemini',
+        titleEn: '03 · Direct call to Gemini REST API',
+        descEs: 'Tu navegador envía la petición directamente a generativelanguage.googleapis.com (v1beta) usando tu clave de localStorage, con modelo principal gemini-3.5-flash-lite, cadena de respaldo y reintentos automáticos.',
+        descEn: 'Your browser sends the request directly to generativelanguage.googleapis.com (v1beta) using your localStorage key, starting with gemini-3.5-flash-lite, fallback models, and automatic retries.'
+      },
+      {
+        titleEs: '04 · Respuesta segura en el navegador',
+        titleEn: '04 · Secure response in the browser',
+        descEs: 'La respuesta se recibe en el navegador, se formatea de manera segura (negritas y listas) y se conserva en el historial multi-turno de la sesión sin almacenar claves en el código ni en servidores externos.',
+        descEn: 'The reply is rendered safely in the browser (bold text and lists) and kept in session multi-turn history without storing keys in source code or external servers.'
+      }
+    ];
+
+    let activeStep = 0;
+    const stepBtns = document.querySelectorAll('.step-btn');
+    const pipelineLineFill = document.getElementById('pipelineLineFill');
+    const phaseCounter = document.getElementById('phaseCounter');
+    const phaseTitle = document.getElementById('phaseTitle');
+    const phaseDesc = document.getElementById('phaseDesc');
+    const phasePrevBtn = document.getElementById('phasePrevBtn');
+    const phaseNextBtn = document.getElementById('phaseNextBtn');
+
+    function renderPipelineStep() {
+      const step = PIPELINE_STEPS[activeStep];
+      stepBtns.forEach((btn, idx) => {
+        const isActive = idx === activeStep;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      pipelineLineFill.style.width = `${(activeStep / (PIPELINE_STEPS.length - 1)) * 100}%`;
+      phaseCounter.textContent = currentLang === 'es' ? `Fase ${activeStep + 1} de 4` : `Phase ${activeStep + 1} of 4`;
+      phaseTitle.textContent = currentLang === 'es' ? step.titleEs : step.titleEn;
+      phaseDesc.textContent = currentLang === 'es' ? step.descEs : step.descEn;
+      phasePrevBtn.disabled = activeStep === 0;
+      phaseNextBtn.disabled = activeStep === PIPELINE_STEPS.length - 1;
+    }
+
+    stepBtns.forEach((btn, idx) => btn.addEventListener('click', () => {
+      activeStep = idx;
+      renderPipelineStep();
+    }));
+    phasePrevBtn.addEventListener('click', () => {
+      if (activeStep > 0) { activeStep--; renderPipelineStep(); }
+    });
+    phaseNextBtn.addEventListener('click', () => {
+      if (activeStep < PIPELINE_STEPS.length - 1) { activeStep++; renderPipelineStep(); }
+    });
+
+    // =====================================================
+    // 6. TIMELINE EXPERIENCIA Y ESTUDIOS (2023-2027)
+    // =====================================================
+    function computeMonthsBetween(startY, startM, endY, endM) {
+      return (endY - startY) * 12 + (endM - startM) + 1;
+    }
+
+    function formatDurationEs(months) {
+      if (months >= 12) {
+        const y = Math.floor(months / 12);
+        const m = months % 12;
+        return m > 0 ? `${y} año${y > 1 ? 's' : ''} y ${m} mes${m > 1 ? 'es' : ''}` : `${y} año${y > 1 ? 's' : ''}`;
+      }
+      return `${months} mes${months > 1 ? 'es' : ''}`;
+    }
+
+    function formatDurationEn(months) {
+      if (months >= 12) {
+        const y = Math.floor(months / 12);
+        const m = months % 12;
+        return m > 0 ? `${y} yr${y > 1 ? 's' : ''} ${m} mo${m > 1 ? 's' : ''}` : `${y} yr${y > 1 ? 's' : ''}`;
+      }
+      return `${months} month${months > 1 ? 's' : ''}`;
+    }
+
+    const nowDate = new Date();
+    const taxiMonths = computeMonthsBetween(2024, 9, nowDate.getFullYear(), nowDate.getMonth() + 1);
+
+    const TIMELINE_ITEMS = [
+      {
+        id: 'pwc',
+        type: 'work',
+        labelEs: 'PwC · Auditoría IT',
+        labelEn: 'PwC · IT Audit',
+        roleEs: 'Becario de Auditoría IT',
+        roleEn: 'IT Audit Intern',
+        org: 'PwC',
+        locationEs: 'Madrid, España',
+        locationEn: 'Madrid, Spain',
+        datesEs: 'Octubre 2025 - Abril 2026',
+        datesEn: 'October 2025 - April 2026',
+        shortEs: 'Oct 25–Abr 26',
+        shortEn: 'Oct 25–Apr 26',
+        durationEs: formatDurationEs(computeMonthsBetween(2025, 10, 2026, 4)),
+        durationEn: formatDurationEn(computeMonthsBetween(2025, 10, 2026, 4)),
+        startFrac: (2025 + 9 / 12 - 2023) / 5,
+        widthFrac: 7 / 60,
+        respEs: [
+          'Revisión de controles generales de TI (ITGC) y controles internos.',
+          'Análisis de datos para pruebas de auditoría.',
+          'Cliente: una entidad del sector bancario.'
+        ],
+        respEn: [
+          'Review of IT General Controls (ITGC) and internal controls.',
+          'Data analysis for audit testing.',
+          'Client: a banking sector institution.'
+        ]
+      },
+      {
+        id: 'taxi',
+        type: 'work',
+        labelEs: 'Taxista con licencia',
+        labelEn: 'Licensed Taxi Driver',
+        roleEs: 'Taxista con licencia',
+        roleEn: 'Licensed Taxi Driver',
+        org: 'Actividad autónoma',
+        locationEs: 'No especificada en el perfil',
+        locationEn: 'Not specified in profile',
+        datesEs: 'Desde septiembre 2024 (en curso)',
+        datesEn: 'Since September 2024 (ongoing)',
+        shortEs: 'Desde sept. 2024',
+        shortEn: 'Since Sept. 2024',
+        durationEs: `${formatDurationEs(taxiMonths)} (en curso)`,
+        durationEn: `${formatDurationEn(taxiMonths)} (ongoing)`,
+        startFrac: (2024 + 8 / 12 - 2023) / 5,
+        widthFrac: Math.min(1 - (2024 + 8 / 12 - 2023) / 5, taxiMonths / 60),
+        respEs: [
+          'Trato directo con clientes, autonomía y gestión del propio tiempo.'
+        ],
+        respEn: [
+          'Direct customer service, autonomy, and personal time management.'
+        ]
+      },
+      {
+        id: 'ovb',
+        type: 'work',
+        labelEs: 'OVB Allfinanz',
+        labelEn: 'OVB Allfinanz',
+        roleEs: 'Becario Consultor Financiero',
+        roleEn: 'Financial Consultant Intern',
+        org: 'OVB Allfinanz',
+        locationEs: 'No especificada en el perfil',
+        locationEn: 'Not specified in profile',
+        datesEs: 'Junio 2024 - Enero 2025',
+        datesEn: 'June 2024 - January 2025',
+        shortEs: 'Jun 24–Ene 25',
+        shortEn: 'Jun 24–Jan 25',
+        durationEs: formatDurationEs(computeMonthsBetween(2024, 6, 2025, 1)),
+        durationEn: formatDurationEn(computeMonthsBetween(2024, 6, 2025, 1)),
+        startFrac: (2024 + 5 / 12 - 2023) / 5,
+        widthFrac: 8 / 60,
+        respEs: [
+          'Asesoramiento financiero a clientes particulares.'
+        ],
+        respEn: [
+          'Financial advisory for private clients.'
+        ]
+      },
+      {
+        id: 'camarero',
+        type: 'work',
+        labelEs: 'Eventos y Telepizza',
+        labelEn: 'Events & Telepizza',
+        roleEs: 'Camarero en eventos y en Telepizza',
+        roleEn: 'Waiter at events & Telepizza',
+        org: 'Eventos y Telepizza',
+        locationEs: 'No especificada en el perfil',
+        locationEn: 'Not specified in profile',
+        datesEs: '2023 - 2024',
+        datesEn: '2023 - 2024',
+        durationEs: 'Rango 2023 - 2024',
+        durationEn: '2023 - 2024 span',
+        startFrac: 0,
+        widthFrac: 18 / 60,
+        respEs: [
+          'Trabajo en equipo bajo presión y atención al cliente.'
+        ],
+        respEn: [
+          'Teamwork under pressure and customer service.'
+        ]
+      },
+      {
+        id: 'esic',
+        type: 'edu',
+        labelEs: 'ESIC · Doble Grado',
+        labelEn: 'ESIC · Double Degree',
+        roleEs: 'Doble Grado en ADE Digital y Data Science (impartido en inglés)',
+        roleEn: 'Double Degree in Digital BBA & Data Science (taught in English)',
+        org: 'ESIC University',
+        locationEs: 'Madrid, España',
+        locationEn: 'Madrid, Spain',
+        datesEs: 'Actualmente en 5º y último curso',
+        datesEn: 'Currently in 5th and final year',
+        durationEs: '5º y último curso (en curso)',
+        durationEn: '5th and final year (ongoing)',
+        startFrac: 0,
+        widthFrac: 0.88,
+        respEs: [
+          'Doble Grado en Administración y Dirección de Empresas (ADE) Digital y Data Science.',
+          'Impartido íntegramente en inglés.'
+        ],
+        respEn: [
+          'Double Degree in Digital Business Administration and Data Science.',
+          'Taught entirely in English.'
+        ]
+      },
+      {
+        id: 'skema',
+        type: 'edu',
+        labelEs: 'SKEMA · Erasmus',
+        labelEn: 'SKEMA · Erasmus',
+        roleEs: 'Programa Erasmus',
+        roleEn: 'Erasmus Program',
+        org: 'SKEMA Business School',
+        locationEs: 'Lille, Francia',
+        locationEn: 'Lille, France',
+        datesEs: 'Enero - Mayo de 2025',
+        datesEn: 'January - May 2025',
+        shortEs: 'Ene–May 25',
+        shortEn: 'Jan–May 25',
+        durationEs: formatDurationEs(computeMonthsBetween(2025, 1, 2025, 5)),
+        durationEn: formatDurationEn(computeMonthsBetween(2025, 1, 2025, 5)),
+        startFrac: (2025 - 2023) / 5,
+        widthFrac: 5 / 60,
+        respEs: [
+          'Intercambio académico internacional en Lille (Francia).'
+        ],
+        respEn: [
+          'International academic exchange in Lille (France).'
+        ]
+      },
+      {
+        id: 'hubspot',
+        type: 'edu',
+        labelEs: 'HubSpot Academy',
+        labelEn: 'HubSpot Academy',
+        roleEs: 'Certificación en Marketing Digital',
+        roleEn: 'Digital Marketing Certification',
+        org: 'HubSpot Academy',
+        locationEs: 'Certificación',
+        locationEn: 'Certification',
+        datesEs: '2024',
+        datesEn: '2024',
+        durationEs: 'Certificación (2024)',
+        durationEn: 'Certification (2024)',
+        startFrac: (2024 - 2023) / 5,
+        widthFrac: 0.14,
+        respEs: [
+          'Certificación en Marketing Digital obtenida en 2024.'
+        ],
+        respEn: [
+          'Digital Marketing certification obtained in 2024.'
+        ]
+      }
+    ];
+
+    let activeExpFilter = 'all';
+    let selectedExpId = 'pwc';
+    const timelineRowsEl = document.getElementById('timelineRows');
+    const timelineDetailCard = document.getElementById('timelineDetailCard');
+
+    function renderTimeline() {
+      const visible = TIMELINE_ITEMS.filter(item => activeExpFilter === 'all' || item.type === activeExpFilter);
+      if (!visible.some(item => item.id === selectedExpId) && visible.length) {
+        selectedExpId = visible[0].id;
+      }
+
+      timelineRowsEl.innerHTML = visible.map(item => {
+        const leftPct = (item.startFrac * 100).toFixed(2);
+        const widthPct = Math.max(12, item.widthFrac * 100).toFixed(2);
+        const label = currentLang === 'es' ? item.labelEs : item.labelEn;
+        const dates = currentLang === 'es' ? item.datesEs : item.datesEn;
+        const shortDates = currentLang === 'es' ? (item.shortEs || dates) : (item.shortEn || dates);
+        return `
+          <div class="timeline-row">
+            <div class="timeline-row-label" title="${label}">${label}</div>
+            <div class="timeline-track">
+              <button type="button" class="timeline-bar ${item.type} ${item.id === selectedExpId ? 'selected' : ''}" data-exp-id="${item.id}" title="${dates}" style="left:${leftPct}%; width:${widthPct}%;">
+                ${shortDates}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      timelineRowsEl.querySelectorAll('.timeline-bar').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedExpId = btn.dataset.expId;
+          renderTimeline();
+        });
+      });
+
+      const current = visible.find(i => i.id === selectedExpId);
+      if (!current) return;
+
+      const role = currentLang === 'es' ? current.roleEs : current.roleEn;
+      const dates = currentLang === 'es' ? current.datesEs : current.datesEn;
+      const dur = currentLang === 'es' ? current.durationEs : current.durationEn;
+      const loc = currentLang === 'es' ? current.locationEs : current.locationEn;
+      const resps = currentLang === 'es' ? current.respEs : current.respEn;
+
+      timelineDetailCard.innerHTML = `
+        <div class="exp-detail-header">
+          <div>
+            <div class="exp-detail-org">${current.org}</div>
+            <h3 class="exp-detail-title">${role}</h3>
+          </div>
+          <div class="exp-meta-badges">
+            <span class="meta-chip">${dates}</span>
+            <span class="meta-chip">${dur}</span>
+            <span class="meta-chip">${loc}</span>
+          </div>
+        </div>
+        <ul class="exp-resp-list">
+          ${resps.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    document.querySelectorAll('[data-exp-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeExpFilter = btn.dataset.expFilter;
+        document.querySelectorAll('[data-exp-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        renderTimeline();
+      });
+    });
+
+    // =====================================================
+    // 7. MAPA EUROPA (LEAFLET + OPENSTREETMAP)
+    // =====================================================
+    function initEuropeMap() {
+      if (typeof L === 'undefined') return;
+      const madrid = [40.4168, -3.7038];
+      const lille = [50.6292, 3.0573];
+
+      const map = L.map('europeMap', { scrollWheelZoom: false }).setView([45.6, -0.3], 5);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      const markerIcon = L.divIcon({
+        className: 'custom-map-pin',
+        html: '<div style="width:16px;height:16px;border-radius:50%;background:#0B2A4A;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.35);"></div>',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+
+      L.marker(madrid, { icon: markerIcon }).addTo(map)
+        .bindPopup('<strong>Madrid, España</strong><br>ESIC University · PwC · Proyecto emprendedor');
+
+      L.marker(lille, { icon: markerIcon }).addTo(map)
+        .bindPopup('<strong>Lille, Francia</strong><br>SKEMA Business School (Erasmus, ene–may 2025)');
+
+      L.polyline([madrid, lille], {
+        color: '#2563EB',
+        weight: 3,
+        dashArray: '7, 7',
+        opacity: 0.85
+      }).addTo(map);
+    }
+
+    // =====================================================
+    // 8. HABILIDADES (SIN NIVELES INVENTADOS)
+    // =====================================================
+    const SKILLS_DATA = [
+      {
+        name: 'Python',
+        cat: 'languages',
+        catEs: 'Lenguajes',
+        catEn: 'Languages',
+        usageEs: 'Incluido en Habilidades Técnicas (Lenguajes) de mi perfil de Data Science.',
+        usageEn: 'Listed under Technical Skills (Languages) in my Data Science profile.'
+      },
+      {
+        name: 'SQL',
+        cat: 'languages',
+        catEs: 'Lenguajes',
+        catEn: 'Languages',
+        usageEs: 'Incluido en Habilidades Técnicas (Lenguajes) de mi perfil de análisis de datos.',
+        usageEn: 'Listed under Technical Skills (Languages) in my data analysis profile.'
+      },
+      {
+        name: 'R',
+        cat: 'languages',
+        catEs: 'Lenguajes',
+        catEn: 'Languages',
+        usageEs: 'Incluido en Habilidades Técnicas (Lenguajes) de mi perfil de Data Science.',
+        usageEn: 'Listed under Technical Skills (Languages) in my Data Science profile.'
+      },
+      {
+        name: 'JavaScript',
+        cat: 'languages',
+        catEs: 'Lenguajes',
+        catEn: 'Languages',
+        usageEs: 'Utilizado en el proyecto "CV web interactivo con IA" y en desarrollo web.',
+        usageEn: 'Used in the "Interactive AI Web CV" project and web development.'
+      },
+      {
+        name: 'HTML',
+        cat: 'languages',
+        catEs: 'Lenguajes',
+        catEn: 'Languages',
+        usageEs: 'Utilizado en el proyecto "CV web interactivo con IA" y en desarrollo web.',
+        usageEn: 'Used in the "Interactive AI Web CV" project and web development.'
+      },
+      {
+        name: 'CSS',
+        cat: 'languages',
+        catEs: 'Lenguajes',
+        catEn: 'Languages',
+        usageEs: 'Utilizado en el proyecto "CV web interactivo con IA" y en diseño web.',
+        usageEn: 'Used in the "Interactive AI Web CV" project and web design.'
+      },
+      {
+        name: 'Excel avanzado',
+        cat: 'tools',
+        catEs: 'Herramientas',
+        catEn: 'Tools',
+        usageEs: 'Microsoft Office (Excel avanzado), indicado explícitamente en Habilidades Técnicas.',
+        usageEn: 'Microsoft Office (Advanced Excel), explicitly listed under Technical Skills.'
+      },
+      {
+        name: 'PowerPoint',
+        cat: 'tools',
+        catEs: 'Herramientas',
+        catEn: 'Tools',
+        usageEs: 'Parte del paquete Microsoft Office en Habilidades Técnicas.',
+        usageEn: 'Part of Microsoft Office suite under Technical Skills.'
+      },
+      {
+        name: 'Word',
+        cat: 'tools',
+        catEs: 'Herramientas',
+        catEn: 'Tools',
+        usageEs: 'Parte del paquete Microsoft Office en Habilidades Técnicas.',
+        usageEn: 'Part of Microsoft Office suite under Technical Skills.'
+      },
+      {
+        name: 'Google Gemini (API REST)',
+        cat: 'ai',
+        catEs: 'IA y Despliegue',
+        catEn: 'AI & Deployment',
+        usageEs: 'Usado en el proyecto "CV web interactivo con IA" como motor del asistente conversacional.',
+        usageEn: 'Used in the "Interactive AI Web CV" project to power the conversational assistant.'
+      },
+      {
+        name: 'Google Antigravity',
+        cat: 'ai',
+        catEs: 'IA y Despliegue',
+        catEn: 'AI & Deployment',
+        usageEs: 'Usado en el desarrollo del proyecto "CV web interactivo con IA".',
+        usageEn: 'Used to develop the "Interactive AI Web CV" project.'
+      },
+      {
+        name: 'Google Vids',
+        cat: 'ai',
+        catEs: 'IA y Despliegue',
+        catEn: 'AI & Deployment',
+        usageEs: 'Usado para crear los tres vídeos de presentación del proyecto "CV web interactivo con IA".',
+        usageEn: 'Used to create the three presentation videos for the "Interactive AI Web CV" project.'
+      },
+      {
+        name: 'Git',
+        cat: 'ai',
+        catEs: 'IA y Despliegue',
+        catEn: 'AI & Deployment',
+        usageEs: 'Incluido en Habilidades Técnicas (Despliegue) para control de versiones.',
+        usageEn: 'Listed under Technical Skills (Deployment) for version control.'
+      },
+      {
+        name: 'GitHub Pages',
+        cat: 'ai',
+        catEs: 'IA y Despliegue',
+        catEn: 'AI & Deployment',
+        usageEs: 'Utilizado para desplegar el proyecto "CV web interactivo con IA".',
+        usageEn: 'Used to deploy the "Interactive AI Web CV" project.'
+      }
+    ];
+
+    let activeSkillCat = 'all';
+    const skillFiltersEl = document.getElementById('skillFilters');
+    const skillsGridEl = document.getElementById('skillsGrid');
+
+    function renderSkills() {
+      const cats = [
+        { id: 'all', labelEs: 'Todas', labelEn: 'All', count: SKILLS_DATA.length },
+        { id: 'languages', labelEs: 'Lenguajes', labelEn: 'Languages', count: SKILLS_DATA.filter(s => s.cat === 'languages').length },
+        { id: 'tools', labelEs: 'Herramientas', labelEn: 'Tools', count: SKILLS_DATA.filter(s => s.cat === 'tools').length },
+        { id: 'ai', labelEs: 'IA y Despliegue', labelEn: 'AI & Deployment', count: SKILLS_DATA.filter(s => s.cat === 'ai').length }
+      ];
+
+      skillFiltersEl.innerHTML = cats.map(c => {
+        const lbl = currentLang === 'es' ? c.labelEs : c.labelEn;
+        return `<button type="button" class="filter-pill ${activeSkillCat === c.id ? 'active' : ''}" data-skill-cat="${c.id}">${lbl} (${c.count})</button>`;
+      }).join('');
+
+      skillFiltersEl.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSkillCat = btn.dataset.skillCat;
+          renderSkills();
+        });
+      });
+
+      const list = SKILLS_DATA.filter(s => activeSkillCat === 'all' || s.cat === activeSkillCat);
+      skillsGridEl.innerHTML = list.map((s, idx) => {
+        const catLbl = currentLang === 'es' ? s.catEs : s.catEn;
+        const usage = currentLang === 'es' ? s.usageEs : s.usageEn;
+        const hint = currentLang === 'es' ? 'Pulsa para ver dónde aparece' : 'Click to view usage in profile';
+        return `
+          <button type="button" class="skill-card" data-skill-idx="${idx}" aria-expanded="false">
+            <div class="skill-card-head">
+              <span class="skill-name">${s.name}</span>
+              <span class="skill-cat-tag">${catLbl}</span>
+            </div>
+            <span class="skill-hint">${hint}</span>
+            <div class="skill-usage">${usage}</div>
+          </button>
+        `;
+      }).join('');
+
+      skillsGridEl.querySelectorAll('.skill-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const expanded = card.classList.toggle('expanded');
+          card.setAttribute('aria-expanded', String(expanded));
+        });
+      });
+    }
+
+    // =====================================================
+    // 9. PROYECTOS
+    // =====================================================
+    const PROJECTS_DATA = [
+      {
+        statusEs: 'PwC · Auditoría IT',
+        statusEn: 'PwC · IT Audit',
+        titleEs: 'Análisis de datos en auditoría IT',
+        titleEn: 'Data analysis in IT audit',
+        descEs: 'Uso de análisis de datos para revisar controles internos y controles generales de TI (ITGC) de una entidad del sector bancario.',
+        descEn: 'Use of data analysis to review internal controls and IT General Controls (ITGC) for a banking sector institution.',
+        tech: ['ITGC', 'Controles internos', 'Análisis de datos'],
+        promptEs: 'Cuéntame sobre tu experiencia en análisis de datos en auditoría IT en PwC.',
+        promptEn: 'Tell me about your data analysis experience in IT audit at PwC.'
+      },
+      {
+        statusEs: 'Proyecto publicado',
+        statusEn: 'Published project',
+        titleEs: 'CV web interactivo con IA',
+        titleEn: 'Interactive AI Web CV',
+        descEs: 'Web personal desplegada en GitHub Pages con tres vídeos creados en Google Vids y un asistente conversacional basado en Gemini, con el perfil como contexto y gestión privada de la API Key en localStorage.',
+        descEn: 'Personal site deployed on GitHub Pages with three videos created in Google Vids and a Gemini-based conversational assistant grounded in the profile, with API key stored only in localStorage.',
+        tech: ['HTML', 'CSS', 'JavaScript', 'Google Gemini (API REST)', 'Google Antigravity', 'Google Vids', 'GitHub Pages'],
+        promptEs: '¿Cómo has desarrollado este CV web interactivo con IA?',
+        promptEn: 'How did you build this interactive AI web CV?'
+      },
+      {
+        statusEs: 'En desarrollo',
+        statusEn: 'In development',
+        titleEs: 'Proyecto emprendedor local',
+        titleEn: 'Local entrepreneurial project',
+        descEs: 'Servicio de vídeos promocionales creados con IA y páginas web para negocios locales sin presencia digital (restaurantes y peluquerías de Pozuelo y Aravaca, Madrid).',
+        descEn: 'Promotional AI video and website service for local businesses without digital presence (restaurants and hair salons in Pozuelo and Aravaca, Madrid).',
+        tech: ['IA generativa de vídeo', 'Páginas web'],
+        promptEs: 'Explícame el proyecto emprendedor que estás desarrollando en Pozuelo y Aravaca.',
+        promptEn: 'Tell me about the entrepreneurial project you are developing in Pozuelo and Aravaca.'
+      }
+    ];
+
+    const projectsGridEl = document.getElementById('projectsGrid');
+
+    function renderProjects() {
+      const btnText = I18N[currentLang].askAiBtn;
+      projectsGridEl.innerHTML = PROJECTS_DATA.map((p, idx) => `
+        <article class="project-card">
+          <span class="project-status">${currentLang === 'es' ? p.statusEs : p.statusEn}</span>
+          <h3>${currentLang === 'es' ? p.titleEs : p.titleEn}</h3>
+          <p>${currentLang === 'es' ? p.descEs : p.descEn}</p>
+          <div class="tech-tags">
+            ${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm proj-ask-btn" data-proj-idx="${idx}">${btnText}</button>
+          </div>
+        </article>
+      `).join('');
+
+      projectsGridEl.querySelectorAll('.proj-ask-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PROJECTS_DATA[Number(btn.dataset.projIdx)];
+          openChatWithPrompt(currentLang === 'es' ? p.promptEs : p.promptEn);
+        });
+      });
+    }
+
+    // =====================================================
+    // 10. CONTACTO: RELOJ MADRID, COPIAR, ENLACES, MAILTO
+    // =====================================================
+    const contactEmailText = document.getElementById('contactEmailText');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailLabel = document.getElementById('copyEmailLabel');
+    const madridClock = document.getElementById('madridClock');
+    const contactLinkedinLink = document.getElementById('contactLinkedinLink');
+    const contactGithubLink = document.getElementById('contactGithubLink');
+    const contactLinkNotice = document.getElementById('contactLinkNotice');
+    const mailtoForm = document.getElementById('mailtoForm');
+
+    contactEmailText.textContent = PROFILE_LINKS.email;
+
+    function isPlaceholder(val) {
+      return !val || val.trim().startsWith('[');
+    }
+
+    function setupExternalLink(el, url, label) {
+      if (isPlaceholder(url)) {
+        el.href = '#contacto';
+        el.title = `${label}: ${url}`;
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          contactLinkNotice.textContent = currentLang === 'es'
+            ? `${label} figura en perfil_cv.txt como "${url}" (pendiente de completar).`
+            : `${label} is listed in perfil_cv.txt as "${url}" (pending).`;
+        });
+      } else {
+        el.href = url;
+        el.target = '_blank';
+      }
+    }
+
+    setupExternalLink(contactLinkedinLink, PROFILE_LINKS.linkedin, 'LinkedIn');
+    setupExternalLink(contactGithubLink, PROFILE_LINKS.github, 'GitHub');
+
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(PROFILE_LINKS.email);
+        copyEmailLabel.textContent = I18N[currentLang].copiedBtn;
+        setTimeout(() => { copyEmailLabel.textContent = I18N[currentLang].copyBtn; }, 2000);
+      } catch {
+        contactLinkNotice.textContent = PROFILE_LINKS.email;
+      }
+    });
+
+    function updateMadridClock() {
+      try {
+        const fmt = new Intl.DateTimeFormat('es-ES', {
+          timeZone: 'Europe/Madrid',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        madridClock.textContent = fmt.format(new Date());
+      } catch {
+        madridClock.textContent = new Date().toLocaleTimeString();
+      }
+    }
+    updateMadridClock();
+    setInterval(updateMadridClock, 1000);
+
+    mailtoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('mailName').value.trim();
+      const email = document.getElementById('mailEmail').value.trim();
+      const subject = document.getElementById('mailSubject').value.trim();
+      const body = document.getElementById('mailBody').value.trim();
+
+      const targetEmail = isPlaceholder(PROFILE_LINKS.email) ? '' : PROFILE_LINKS.email;
+      const fullBody = `Nombre: ${name}\nEmail: ${email}\n\n${body}`;
+      const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+      window.location.href = mailtoUrl;
+    });
+
+    // =====================================================
+    // 11. CHAT IA (PANEL LATERAL + GEMINI REST + REINTENTOS)
+    // =====================================================
+    const STORAGE_KEY = 'gemini_cv_api_key';
+    const chatDrawer = document.getElementById('chatDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const floatingChatBtn = document.getElementById('floatingChatBtn');
+    const heroAskBtn = document.getElementById('heroAskBtn');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+    const toggleSettingsBtn = document.getElementById('toggleSettingsBtn');
+    const apiSettingsPanel = document.getElementById('apiSettingsPanel');
+
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const saveKeyBtn = document.getElementById('saveKeyBtn');
+    const deleteKeyBtn = document.getElementById('deleteKeyBtn');
+    const keyStatusBadge = document.getElementById('keyStatusBadge');
+    const configFeedback = document.getElementById('configFeedback');
+    const toggleKeyVisibility = document.getElementById('toggleKeyVisibility');
+    const activeModelTag = document.getElementById('activeModelTag');
+
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    const thinkingIndicator = document.getElementById('thinkingIndicator');
+    const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+    const chatHistory = [];
+
+    function openChatDrawer() {
+      chatDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      drawerBackdrop.setAttribute('aria-hidden', 'false');
+      setTimeout(() => chatInput.focus(), 250);
+    }
+
+    function closeChatDrawer() {
+      chatDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      drawerBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    function openChatWithPrompt(promptText) {
+      openChatDrawer();
+      if (!sendBtn.disabled && promptText) {
+        callGeminiAPI(promptText);
+      }
+    }
+
+    floatingChatBtn.addEventListener('click', openChatDrawer);
+    heroAskBtn.addEventListener('click', openChatDrawer);
+    closeChatBtn.addEventListener('click', closeChatDrawer);
+    drawerBackdrop.addEventListener('click', closeChatDrawer);
+
+    document.querySelectorAll('.city-ask-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prompt = currentLang === 'es' ? btn.dataset.promptEs : btn.dataset.promptEn;
+        openChatWithPrompt(prompt);
+      });
+    });
+
+    toggleSettingsBtn.addEventListener('click', () => {
+      const open = apiSettingsPanel.classList.toggle('open');
+      toggleSettingsBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    function getStoredApiKey() {
+      return localStorage.getItem(STORAGE_KEY) || '';
+    }
+
+    function updateApiKeyUI() {
+      const stored = getStoredApiKey();
+      const t = I18N[currentLang];
+      if (stored) {
+        apiKeyInput.value = stored;
+        keyStatusBadge.className = 'key-status-pill ok';
+        keyStatusBadge.textContent = t.apiConfigured;
+      } else {
+        apiKeyInput.value = '';
+        keyStatusBadge.className = 'key-status-pill missing';
+        keyStatusBadge.textContent = t.apiMissing;
+      }
+    }
+
+    function showFeedback(message, isError = false) {
+      configFeedback.textContent = message;
+      configFeedback.style.color = isError ? 'var(--danger)' : 'var(--success)';
+      setTimeout(() => {
+        if (configFeedback.textContent === message) configFeedback.textContent = '';
+      }, 4000);
+    }
+
+    saveKeyBtn.addEventListener('click', () => {
+      const val = apiKeyInput.value.trim();
+      if (!val) {
+        showFeedback(currentLang === 'es' ? 'Introduce una clave antes de guardar.' : 'Enter an API key before saving.', true);
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      updateApiKeyUI();
+      showFeedback(currentLang === 'es' ? 'Clave guardada en localStorage.' : 'Key saved to localStorage.');
+    });
+
+    deleteKeyBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      apiKeyInput.value = '';
+      updateApiKeyUI();
+      showFeedback(currentLang === 'es' ? 'Clave eliminada.' : 'Key deleted.');
+    });
+
+    toggleKeyVisibility.addEventListener('click', () => {
+      apiKeyInput.type = apiKeyInput.type === 'password' ? 'text' : 'password';
+    });
+
+    function renderMarkdown(text) {
+      if (!text) return '';
+      let safe = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(/\*(.*?)\*/g, '<em>$1</em>');
+
+      const lines = safe.split('\n');
+      let html = '';
+      let inList = false;
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+          if (!inList) {
+            html += '<ul>';
+            inList = true;
+          }
+          html += `<li>${trimmed.substring(2)}</li>`;
+        } else {
+          if (inList) {
+            html += '</ul>';
+            inList = false;
+          }
+          if (trimmed.length > 0) {
+            html += `<p>${line}</p>`;
+          }
+        }
+      }
+      if (inList) html += '</ul>';
+      return html || safe;
+    }
+
+    function appendMessage(role, content, isError = false) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `chat-msg ${role} ${isError ? 'error' : ''}`;
+
+      const avatarDiv = document.createElement('div');
+      avatarDiv.className = 'chat-msg-avatar';
+      avatarDiv.textContent = role === 'user' ? (currentLang === 'es' ? 'Tú' : 'You') : 'ID';
+
+      const bubbleDiv = document.createElement('div');
+      bubbleDiv.className = 'chat-bubble';
+
+      if (isError) {
+        bubbleDiv.innerHTML = `<p>${content}</p>`;
+      } else if (role === 'assistant') {
+        bubbleDiv.innerHTML = renderMarkdown(content);
+      } else {
+        bubbleDiv.textContent = content;
+      }
+
+      msgDiv.appendChild(avatarDiv);
+      msgDiv.appendChild(bubbleDiv);
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function setThinking(isThinking) {
+      thinkingIndicator.style.display = isThinking ? 'flex' : 'none';
+      sendBtn.disabled = isThinking;
+      chatInput.disabled = isThinking;
+      if (!isThinking) chatInput.focus();
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    function fetchWithTimeout(url, options, timeoutMs = 20000) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal })
+        .finally(() => clearTimeout(timeoutId));
+    }
+
+    async function callGeminiAPI(userQuery) {
+      const apiKey = getStoredApiKey();
+
+      if (!apiKey) {
+        apiSettingsPanel.classList.add('open');
+        toggleSettingsBtn.setAttribute('aria-expanded', 'true');
+        appendMessage('assistant', currentLang === 'es'
+          ? '<strong>Falta la API Key de Gemini:</strong> Abre el icono de engranaje arriba, pega tu clave y pulsa <em>Guardar</em>.'
+          : '<strong>Missing Gemini API Key:</strong> Open the gear icon above, paste your key, and click <em>Save</em>.', true);
+        return;
+      }
+
+      appendMessage('user', userQuery);
+      chatHistory.push({ role: 'user', parts: [{ text: userQuery }] });
+      setThinking(true);
+
+      const requestBody = {
+        system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        contents: chatHistory,
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: 450,
+          thinkingConfig: { thinkingLevel: 'MINIMAL' }
+        }
+      };
+
+      const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.5-flash'];
+      let lastError = { code: 'DESCONOCIDO', message: 'No se pudo obtener respuesta de ningún modelo.' };
+
+      modelsLoop:
+      for (let i = 0; i < modelsToTry.length; i++) {
+        const model = modelsToTry[i];
+        activeModelTag.textContent = `${model} (...)`;
+        const maxRetries = 2;
+
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          if (attempt > 0) await sleep(2000);
+
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+          let response;
+          try {
+            response = await fetchWithTimeout(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(requestBody)
+            }, 20000);
+          } catch (err) {
+            if (err.name === 'AbortError') {
+              lastError = { code: 'TIMEOUT (20s)', message: `El modelo ${model} superó los 20s.` };
+            } else {
+              lastError = { code: 'CONEXIÓN', message: err.message || 'Error de conexión con Gemini.' };
+            }
+            continue modelsLoop;
+          }
+
+          if (response.ok) {
+            const data = await response.json();
+            const textResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No se obtuvo respuesta.';
+            activeModelTag.textContent = model;
+            chatHistory.push({ role: 'model', parts: [{ text: textResponse }] });
+            setThinking(false);
+            appendMessage('assistant', textResponse);
+            return;
+          }
+
+          let errorData = null;
+          try { errorData = await response.json(); } catch {}
+
+          const errorCode = errorData?.error?.code || response.status;
+          const errorMessage = errorData?.error?.message || response.statusText || `HTTP ${response.status}`;
+          lastError = { code: errorCode, message: errorMessage };
+
+          if (response.status === 400 || response.status === 403) {
+            chatHistory.pop();
+            setThinking(false);
+            activeModelTag.textContent = `Error ${errorCode}`;
+            appendMessage('assistant', `<strong>Error ${errorCode} (API Key inválida o sin permisos):</strong> ${errorMessage}`, true);
+            return;
+          }
+
+          if (response.status === 503 || response.status === 429) {
+            if (attempt < maxRetries) continue;
+            continue modelsLoop;
+          }
+
+          continue modelsLoop;
+        }
+      }
+
+      chatHistory.pop();
+      setThinking(false);
+      activeModelTag.textContent = `Error ${lastError.code}`;
+      appendMessage('assistant', `<strong>Error ${lastError.code}:</strong> ${lastError.message}`, true);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = chatInput.value.trim();
+      if (!query || sendBtn.disabled) return;
+      chatInput.value = '';
+      callGeminiAPI(query);
+    });
+
+    suggestionChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (sendBtn.disabled) return;
+        const prompt = currentLang === 'es' ? chip.dataset.promptEs : chip.dataset.promptEn;
+        if (prompt) callGeminiAPI(prompt);
+      });
+    });
+
+    // =====================================================
+    // 12. PALETA DE COMANDOS (CTRL+K)
+    // =====================================================
+    const cmdOverlay = document.getElementById('cmdOverlay');
+    const cmdOpenBtn = document.getElementById('cmdOpenBtn');
+    const cmdSearchInput = document.getElementById('cmdSearchInput');
+    const cmdList = document.getElementById('cmdList');
+
+    function getCommands() {
+      const t = I18N[currentLang];
+      return [
+        { label: t.navAbout, type: 'Sección', action: () => location.hash = '#sobre-mi' },
+        { label: t.navHow, type: 'Sección', action: () => location.hash = '#como-funciona' },
+        { label: t.navExp, type: 'Sección', action: () => location.hash = '#experiencia' },
+        { label: 'Mapa Europa (Madrid · Lille)', type: 'Sección', action: () => location.hash = '#mapa' },
+        { label: t.navSkills, type: 'Sección', action: () => location.hash = '#habilidades' },
+        { label: t.navProjects, type: 'Sección', action: () => location.hash = '#proyectos' },
+        { label: t.navEdu, type: 'Sección', action: () => location.hash = '#educacion' },
+        { label: t.navContact, type: 'Sección', action: () => location.hash = '#contacto' },
+        { label: t.floatingAsk, type: 'IA', action: () => openChatDrawer() },
+        { label: currentLang === 'es' ? 'Cambiar idioma (ES/EN)' : 'Switch language (ES/EN)', type: 'Acción', action: () => switchLanguage() }
+      ];
+    }
+
+    function renderCommands(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const items = getCommands().filter(c => c.label.toLowerCase().includes(q));
+      cmdList.innerHTML = items.map((c, idx) => `
+        <li>
+          <button type="button" class="cmd-item ${idx === 0 ? 'selected' : ''}" data-cmd-idx="${idx}">
+            <span>${c.label}</span>
+            <span class="cmd-item-type">${c.type}</span>
+          </button>
+        </li>
+      `).join('');
+
+      cmdList.querySelectorAll('.cmd-item').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          closeCommandPalette();
+          items[idx].action();
+        });
+      });
+    }
+
+    function openCommandPalette() {
+      cmdOverlay.classList.add('open');
+      cmdSearchInput.value = '';
+      renderCommands('');
+      setTimeout(() => cmdSearchInput.focus(), 50);
+    }
+
+    function closeCommandPalette() {
+      cmdOverlay.classList.remove('open');
+    }
+
+    function toggleCommandPalette() {
+      if (cmdOverlay.classList.contains('open')) closeCommandPalette();
+      else openCommandPalette();
+    }
+
+    cmdOpenBtn.addEventListener('click', openCommandPalette);
+    cmdOverlay.addEventListener('click', (e) => {
+      if (e.target === cmdOverlay) closeCommandPalette();
+    });
+    cmdSearchInput.addEventListener('input', () => renderCommands(cmdSearchInput.value));
+    cmdSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const first = cmdList.querySelector('.cmd-item');
+        if (first) first.click();
+      }
+    });
+
+    // =====================================================
+    // 13. CAMBIO DE IDIOMA ES / EN
+    // =====================================================
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    const langBadge = document.getElementById('langBadge');
+
+    function applyLanguage() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      langBadge.textContent = currentLang === 'es' ? 'EN' : 'ES';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+
+      chatInput.placeholder = t.chatPlaceholder;
+      cmdSearchInput.placeholder = t.cmdPlaceholder;
+
+      suggestionChips.forEach(chip => {
+        chip.textContent = currentLang === 'es' ? chip.dataset.promptEs : chip.dataset.promptEn;
+      });
+
+      const welcomeBubble = document.getElementById('chatWelcomeBubble');
+      if (welcomeBubble) {
+        welcomeBubble.innerHTML = currentLang === 'es'
+          ? '<p>Hola, soy el asistente virtual de <strong>Ignacio Domínguez Ayllón (Nacho)</strong>. Respondo únicamente con los datos de su perfil profesional. ¿En qué puedo ayudarte?</p>'
+          : '<p>Hello, I am the virtual assistant for <strong>Ignacio Domínguez Ayllón (Nacho)</strong>. I answer exclusively using his professional profile. How can I help you?</p>';
+      }
+
+      updateStoryLabels();
+      renderPipelineStep();
+      renderTimeline();
+      renderSkills();
+      renderProjects();
+      updateApiKeyUI();
+    }
+
+    function switchLanguage() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      applyLanguage();
+    }
+
+    langToggleBtn.addEventListener('click', switchLanguage);
+
+    // =====================================================
+    // 14. INICIALIZACIÓN
+    // =====================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
+      loadStory(0, false);
+      initEuropeMap();
+      updateScrollUI();
+    });
+  </script>
+</body>
+</html>

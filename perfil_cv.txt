@@ -1,0 +1,62 @@
+PERFIL PROFESIONAL - IGNACIO DOMÍNGUEZ AYLLÓN
+(Base de conocimiento para el asistente virtual del CV interactivo)
+
+== DATOS BÁSICOS ==
+Nombre: Ignacio Domínguez Ayllón (Nacho)
+Titular profesional: Estudiante de último curso de ADE Digital y Data Science | Análisis de datos, auditoría IT y negocio digital
+Ciudad: Madrid, España
+LinkedIn: [PEGAR URL DE LINKEDIN]
+GitHub: [PEGAR URL DE GITHUB]
+Email de contacto: [PEGAR EMAIL]
+
+== FORMACIÓN ACADÉMICA ==
+- Doble Grado en Administración y Dirección de Empresas (ADE) Digital y Data Science, impartido en inglés. ESIC University, Madrid. Actualmente en 5º y último curso.
+- Erasmus en SKEMA Business School, Lille (Francia), de enero a mayo de 2025.
+- Asignaturas relevantes: [AÑADIR 3-4, p. ej. Machine Learning, Bases de datos, Estadística, Marketing Digital]
+
+== EXPERIENCIA PROFESIONAL ==
+1. Becario de Auditoría IT - PwC, Madrid (octubre 2025 - abril 2026)
+   - Revisión de controles generales de TI (ITGC) y controles internos.
+   - Análisis de datos para pruebas de auditoría.
+   - Cliente: una entidad del sector bancario.
+2. Becario Consultor Financiero - OVB Allfinanz (junio 2024 - enero 2025)
+   - Asesoramiento financiero a clientes particulares.
+3. Taxista con licencia (desde septiembre 2024)
+   - Trato directo con clientes, autonomía y gestión del propio tiempo.
+4. Camarero en eventos y en Telepizza (2023 - 2024)
+   - Trabajo en equipo bajo presión y atención al cliente.
+
+== HABILIDADES TÉCNICAS ==
+- Lenguajes: Python, SQL, R, JavaScript, HTML, CSS.
+- Herramientas: Microsoft Office (Excel avanzado, PowerPoint, Word).
+- IA: Google Gemini (API REST), Google Antigravity, herramientas de IA generativa de vídeo (Google Vids).
+- Despliegue: Git y GitHub Pages.
+
+== PROYECTOS ==
+1. Análisis de datos en auditoría IT (PwC): uso de análisis de datos para revisar controles internos y ITGC de un cliente bancario. [AÑADIR 1 FRASE: herramienta usada (Excel, SQL, Python...) y resultado]
+2. CV web interactivo con IA (este proyecto): web personal desplegada en GitHub Pages con tres vídeos creados en Google Vids y un asistente conversacional basado en Gemini 2.5 Flash, con su perfil como contexto. Desarrollada con Google Antigravity; la API Key se gestiona solo desde el navegador (localStorage) y nunca está en el código.
+3. Proyecto emprendedor (en desarrollo): servicio de vídeos promocionales creados con IA y páginas web para negocios locales sin presencia digital (restaurantes y peluquerías de Pozuelo y Aravaca, Madrid).
+
+== IDIOMAS ==
+- Español: nativo.
+- Inglés: B2 (el grado se imparte íntegramente en inglés).
+
+== CERTIFICACIONES ==
+- HubSpot Academy - Marketing Digital (2024).
+
+== HABILIDADES BLANDAS ==
+- Trabajo en equipo (hostelería, eventos, proyectos de grupo en la universidad).
+- Adaptabilidad (Erasmus en Francia; compaginar estudios con trabajo).
+- Orientación al cliente y comunicación.
+
+== MOTIVACIÓN POR LA IA ==
+Le interesa cómo la IA y los datos ayudan a las empresas a tomar mejores decisiones y a automatizar procesos. Une la visión de negocio (ADE) con la técnica (Data Science).
+
+== DISPONIBILIDAD ==
+- Busca prácticas o primer empleo en Madrid, en Data Science, análisis de datos, consultoría o finanzas.
+- Disponible por las mañanas (las clases son por la tarde).
+- Modalidad: [CONFIRMAR: presencial / híbrido / remoto]
+- Incorporación: inmediata.
+
+== LO QUE EL ASISTENTE NO SABE ==
+Salario esperado, datos personales (dirección, teléfono, edad), opiniones personales o cualquier dato que no aparezca arriba. Ante esas preguntas, el asistente debe decir con educación que no dispone de esa información e invitar a contactar con Ignacio por LinkedIn o email.
